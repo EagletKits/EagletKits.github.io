@@ -497,12 +497,26 @@ const uses = [
         thinking about. We will come back with specifics: what it buys, how many
         students it reaches, and how we would report on it.
       </p>
+      {/*
+        `max-w-full` and `break-all` are load-bearing, not decoration.
+
+        This button's label is "Email " plus a full address, which is a single
+        unbreakable token. At 320px — the narrowest viewport the layout check
+        covers, and a real device width — the pill refused to wrap and forced
+        the whole page to 323px, so every section on it scrolled sideways.
+
+        Caught by CI on 9 August 2026, not locally: the local run only measured
+        390px. Horizontal overflow is invisible until the exact width that
+        triggers it, which is the argument for keeping all seven viewports in
+        the check rather than spot-checking one.
+      */}
       <div class="mt-8">
         <Button
           href={`mailto:${CONTACTS.sponsor}?subject=${encodeURIComponent('Sponsorship enquiry')}`}
           size="lg"
           variant="inverse"
           external
+          class="max-w-full break-all"
         >
           Email {CONTACTS.sponsor}
         </Button>
