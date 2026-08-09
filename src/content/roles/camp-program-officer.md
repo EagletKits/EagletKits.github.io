@@ -43,6 +43,18 @@ the goal. A resistor is the speed limit near a school. A variable is a box named
 Gerald with six pencils in it. Those analogies were written by people in this
 role, and they are why third graders keep up.
 
+## Two officers, and why the number matters
+
+The role is deliberately shared. Two officers write the curriculum together and
+both teach, which keeps the material from depending on one person and means a
+camp does not collapse if someone cannot travel.
+
+That number stops being comfortable if Eaglets runs two camps in the same week,
+which is the direction the program is heading as demand grows. Two simultaneous
+camps need an instructor at each, and one person cannot teach a session in one
+town while running the next in another. Anyone taking this seat should expect
+the staffing question to be live rather than settled.
+
 ## One thing to know before applying
 
 **You will teach in your interview.** Expect to deliver a brief lesson on a

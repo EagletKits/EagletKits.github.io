@@ -2,7 +2,7 @@
 title: Director of Business Affairs
 summary: "Owns the outward face of Eaglets: sponsors, email, social media, and how the organization presents itself."
 publishState: published
-updated: 2026-08-07
+updated: 2026-08-09
 owner: President
 
 roleName: Director of Business Affairs
@@ -17,7 +17,10 @@ responsibilities:
   - Manage the organization's email, and answer families, hosts, and sponsors properly
   - Oversee every social media channel
   - Work with the Media Officer on branding, graphics, and outreach material
-  - Bring potential sponsors, mentors, and outreach opportunities to the President and Treasurer
+  - Find potential sponsors, mentors, and outreach opportunities, and keep the
+    sponsorship pipeline current
+  - Own the relationship with a sponsor once they say yes — thanks, recognition,
+    and the promised benefits actually delivered
   - Coordinate with the Camp Program Officers on formatting and branding
   - Photograph and film events for outreach
 weeklyHours: 3 to 4 hours in a normal week
@@ -39,7 +42,24 @@ asking about summer 2026, they got a real answer within days: what the camp
 costs, what is provided, what happens if their child needs accommodations, and
 an honest statement that dates were not set yet. That reply is the job.
 
-It is also the role that owns the awkward part of fundraising: asking a business
-for money and then reporting back on what it bought.
+## Who does what in fundraising
+
+Worth writing down plainly, because this is the seam where work goes undone.
+Eaglets has had a sponsorship pipeline of dozens of identified businesses and
+foundations, with an approach letter already drafted, and almost none of it
+sent. Not because anyone refused — because "bring opportunities to the
+President and Treasurer" and "reach out to companies for funding" both sound
+like someone else's next step.
+
+The split:
+
+- **This role finds and keeps.** Identify prospects, maintain the pipeline,
+  write the approach, and once a sponsor says yes, own the relationship — the
+  thank you, the logo placement, the promised benefits actually delivered.
+- **The Treasurer sends and reports.** Send the asks, track what was committed
+  against what arrived, and handle grant reporting.
+
+Neither works alone. But if something has not been sent, it is now clear whose
+inbox it is sitting in.
 
 **Not currently recruiting.** Ask the President about availability.
