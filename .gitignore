@@ -1,0 +1,64 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# Raw camp photography — DO NOT COMMIT. Read this before removing the rule.
+#
+# `src/assets/media/Eaglets Winter Camp 2026/` is a 1.3 GB dump of 673 untouched
+# camera files (DSC_0089.jpg and so on) copied straight off a card. Two problems,
+# and the second is the serious one:
+#
+#   1. Size. Git stores every binary forever. 1.3 GB makes every clone of this
+#      repository a 1.3 GB download permanently, and it cannot be undone later
+#      without rewriting published history.
+#
+#   2. Consent. These are photographs of children at a camp, and the releases
+#      covering them exist only on paper in a binder — see the header of
+#      src/lib/media.ts. A public GitHub repository serves every committed file
+#      at a raw URL whether or not the site ever renders it. Committing this
+#      folder would publish 673 unvetted images of minors, which is the same
+#      class of exposure as the leaked API key in SECURITY.md.
+#
+# The site does not need them. The media registry references 26 curated,
+# reviewed images in the numbered folders beside this one; the two Winter Camp
+# 2026 photographs it does use were already exported into
+# 02-programs-release-check-required/. Nothing here is referenced by name.
+#
+# Keep the originals in Drive, which is where the archive belongs. Export
+# individual frames into the numbered folders as they clear review.
+src/assets/media/Eaglets Winter Camp 2026/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Unapproved personal content — DO NOT COMMIT.
+#
+# This repository is PUBLIC because GitHub Pages requires it on the free plan.
+# Entries for people who have not approved publication of their name therefore
+# cannot live here: publishState keeps them off the rendered site, but it does
+# nothing about the repository, and a public git history is permanent in a way
+# a web page is not.
+#
+# The masters are kept outside the repository. Restore them only if this repo
+# becomes private again, or once each person has agreed in writing.
+src/content/people/hannah-x.md
+src/content/people/jenny.md
+src/content/people/marco-parada.md
+src/content/stories/hannah-xiao.md
+src/content/stories/jenny-wei.md
