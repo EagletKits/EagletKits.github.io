@@ -252,6 +252,7 @@ export const FOOTER_NAV = [
 
 export const LEGAL_NAV = [
   { label: 'Privacy', href: '/privacy' },
+  { label: 'Terms of use', href: '/terms' },
   { label: 'Accessibility', href: '/accessibility' },
 ] as const;
 
