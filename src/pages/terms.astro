@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Prose from '../components/Prose.astro';
+import { CONTACTS, SITE_NAME, BUILD_DATE } from '../lib/site';
+import { href } from '../lib/paths';
+
+const updated = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'America/Chicago',
+}).format(BUILD_DATE);
+---
+
+{/*
+  Like the privacy notice, this describes the site as it is actually built: a
+  static, read-only website with no accounts, no purchases, no uploads, and no
+  forms posting to this domain. That is why there is no account-termination
+  clause, no payment terms, and no user-content licence — none of those things
+  exist here. If any of them are added later, this page has to change with them.
+
+  NEEDS REVIEW: an adult adviser should read this before launch. Two points in
+  particular are placeholders rather than settled decisions:
+
+    1. Governing law. The organization operates in Allen, Texas, but Eaglets'
+       legal status is unsettled (see the note on LEGAL_STATEMENT in site.ts),
+       and this page deliberately makes no claim about which entity is behind
+       the site. No governing-law or venue clause is asserted here.
+
+    2. Curriculum and kit-design reuse. Teachers plainly want to reuse the
+       material, and the site invites them to. Until someone chooses an actual
+       licence, this page says "ask us", which is true, rather than naming a
+       Creative Commons licence nobody has agreed to.
+
+  Deliberately absent: any disclaimer of liability for physical injury during a
+  program. Program safety is governed by the host school or organization's own
+  waivers and policies, not by a line of text on a website, and a broad
+  liability disclaimer here would be both unenforceable and misleading.
+*/}
+<BaseLayout
+  title="Terms of use"
+  description="The rules for using this website: what you may reuse, what is not promised, and who to contact."
+>
+  <PageHero
+    eyebrow="Terms"
+    title="Terms of use"
+    intro="These terms cover this website. They do not cover taking part in an Eaglets program, which is handled by the school or organization hosting it."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Terms of use' }]}
+    updated={updated}
+  />
+
+  <Section>
+    <Prose>
+      <h2>What this page covers</h2>
+      <p>
+        This page is about the website you are reading right now. Registering for
+        a camp, hosting a program, sponsoring, or volunteering are separate
+        arrangements, and each one is governed by whatever the host school or
+        organization asks you to sign, not by this page.
+      </p>
+
+      <h2>Using the site</h2>
+      <p>
+        You are welcome here. Read anything, print anything, link to any page,
+        share it with a colleague. You do not need an account, because there
+        are none, and nothing here asks you to log in, pay, or upload a file.
+      </p>
+      <p>
+        The only things we ask you not to do are the obvious ones: do not try to
+        break the site or the server it sits on, do not scrape it in a way that
+        degrades it for other people, and do not republish it in a way that
+        suggests Eaglets wrote, endorsed, or checked something we did not.
+      </p>
+
+      <h2>Using our material</h2>
+      <p>
+        Teachers, librarians, and volunteers reuse this material, and that is the
+        point of publishing it. Here is the honest state of things:
+      </p>
+      <ul>
+        <li>
+          <strong>In your own classroom or program, go ahead.</strong> Print the
+          curriculum, adapt a lesson to your students, run a build session from
+          the tutorials. You do not need to ask us first, and you do not owe us
+          anything.
+        </li>
+        <li>
+          <strong>For anything wider, ask.</strong> Republishing our material on
+          another site, packaging it into something you sell, or presenting it as
+          your own organization's program is a different thing, and we would like
+          to hear from you first. Email{' '}
+          <a href={`mailto:${CONTACTS.general}`}>{CONTACTS.general}</a>. We are
+          not precious about it.
+        </li>
+        <li>
+          <strong>The {SITE_NAME} name and logo are ours.</strong> Please do not
+          use them to imply that a program, product, or event is run by or
+          affiliated with Eaglets when it is not.
+        </li>
+        <li>
+          <strong>Photographs of students are not free to reuse.</strong> They are
+          published here under media releases that cover this website
+          specifically. Reusing them somewhere else is outside what those
+          families agreed to. See the{' '}
+          <a href={href('/privacy')}>privacy notice</a>.
+        </li>
+      </ul>
+      <p>
+        Some material on this site belongs to other people — partner logos,
+        photographs credited to a publisher, and third-party hardware referenced
+        in the kit documentation. Those stay with their owners.
+      </p>
+
+      <h2>Building the kits, and safety</h2>
+      <p>
+        The kit and tutorial pages describe electronics work: batteries, wiring,
+        small parts, and tools. They are written for students working with an
+        adult present, and that is how they should be used. Follow the safety
+        notes in the material itself, use the components as described, and
+        supervise younger builders.
+      </p>
+      <p>
+        We publish this in good faith and we test what we publish, but we cannot
+        see your workspace, your parts, or your substitutions. Deciding whether an
+        activity is right for a particular group of students is the job of the
+        adult running it.
+      </p>
+
+      <h2>What we do and do not promise</h2>
+      <p>
+        We try to keep this site accurate. Program dates change, partners come and
+        go, and kit revisions supersede one another, so pages can fall out of date
+        between builds. Where a page carries an update date, that is when it was
+        last built, not a guarantee that every fact on it is still current. If
+        something looks wrong, tell us and we will fix it.
+      </p>
+      <p>
+        This site is provided as it is. We do not promise it will always be
+        available, that every link will keep working, or that it will suit any
+        particular purpose you have in mind.
+      </p>
+
+      <h2>Links to other sites</h2>
+      <p>
+        Links that leave this site are marked. Once you follow one, you are on
+        someone else's site under their terms and their privacy policy, and we do
+        not control what they publish or how they behave.
+      </p>
+
+      <h2>Changes to these terms</h2>
+      <p>
+        If this site starts doing something it does not do today, this page will
+        be updated before that change goes live. The date at the top reflects the
+        most recent build.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this page, or about reusing anything here:{' '}
+        <a href={`mailto:${CONTACTS.general}`}>{CONTACTS.general}</a>.
+      </p>
+      <p>
+        For privacy questions, see the{' '}
+        <a href={href('/privacy')}>privacy notice</a>. For accessibility issues,
+        see the <a href={href('/accessibility')}>accessibility statement</a>.
+      </p>
+    </Prose>
+  </Section>
+</BaseLayout>
