@@ -97,7 +97,7 @@ on the interest list are the ones who hear first.
 Students build a robot from parts: laser-cut chassis, DC motors, a distance
 sensor, a breadboard, a microcontroller. Then they program it. The sequence
 matters: nothing is pre-assembled, and no code is written until the student
-understands what the wire they just plugged in actually does.
+understands what the wire they just plugged in does.
 
 By the end, students program the robot to drive a set distance, draw with a
 marker, and use the distance sensor to decide when to turn inside a maze.
