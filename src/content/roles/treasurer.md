@@ -4,11 +4,11 @@ summary: >-
   Owns the budget, tracks kit and program costs, keeps sponsor funds accounted
   for, and carries the grant reporting.
 publishState: published
-updated: 2026-08-09
+updated: 2026-08-19
 owner: President
 
 roleName: Treasurer
-openStatus: open
+openStatus: filled
 order: 10
 
 purpose: >-

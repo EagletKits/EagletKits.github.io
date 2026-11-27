@@ -2,11 +2,11 @@
 title: Software and Controls Officer
 summary: "Owns the code and how the robot behaves: firmware, Python libraries, releases, and the examples students actually run."
 publishState: published
-updated: 2026-08-07
+updated: 2026-08-19
 owner: President
 
 roleName: Software and Controls Officer
-openStatus: open
+openStatus: filled
 order: 50
 
 purpose: >-

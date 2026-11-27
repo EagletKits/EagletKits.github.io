@@ -9,7 +9,7 @@ name: Tito Magaña
 role: Hardware and Electronics Officer
 group: leadership
 responsibility: >-
-  Owns the physical kit — CAD, chassis, schematics, PCB work, wiring standards,
+  Owns the physical kit: CAD, chassis, schematics, PCB work, wiring standards,
   and component selection.
 nameApprovedForPublication: true
 order: 55
