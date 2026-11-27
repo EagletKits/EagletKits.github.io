@@ -2,11 +2,11 @@
 title: Technical Director
 summary: "Owns the technical operation end to end: roadmap, standards, readiness, and the people who do the work."
 publishState: published
-updated: 2026-08-07
+updated: 2026-08-19
 owner: President
 
 roleName: Technical Director
-openStatus: open
+openStatus: filled
 order: 40
 
 purpose: >-

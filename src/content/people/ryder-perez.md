@@ -9,7 +9,7 @@ name: Ryder Perez
 role: Camp Program Officer and Volunteer Coordinator
 group: leadership
 responsibility: >-
-  Writes and teaches camp curriculum, and runs the volunteer side of camps —
+  Writes and teaches camp curriculum, and runs the volunteer side of camps:
   sign-ups, service hours, paperwork, and attendance.
 nameApprovedForPublication: true
 order: 40

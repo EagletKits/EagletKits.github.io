@@ -14,7 +14,7 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
 
 <BaseLayout
   title="Officer Roles"
-  description="Open Eaglets officer roles: what each one does, how much time it takes, and how to apply."
+  description="Eaglets officer roles, their responsibilities, and current availability."
 >
   <PageHero
     eyebrow="Get involved"
@@ -29,7 +29,7 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
   />
 
   <Section
-    eyebrow={open.length > 0 ? `${open.length} open` : 'Recruiting'}
+    eyebrow={open.length > 0 ? `${open.length} open` : 'Availability'}
     title={open.length > 0 ? 'Roles open now' : 'No roles are open right now'}
     intro={
       open.length > 0
@@ -175,7 +175,7 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
   </Section>
 
   {/* --- How applications work -------------------------------------------- */}
-  <Section tone="soft" eyebrow="Process" title="How applying works">
+  <Section tone="soft" eyebrow="Process" title={open.length > 0 ? 'How applying works' : 'When applications open'}>
     <div class="grid gap-8 md:grid-cols-2 lg:gap-16">
       <div>
         <ol class="space-y-5">

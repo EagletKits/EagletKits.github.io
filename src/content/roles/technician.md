@@ -2,11 +2,11 @@
 title: Technician
 summary: The way most people join Eaglets. Three levels, each with a real bar, and the route officers come from.
 publishState: published
-updated: 2026-08-07
+updated: 2026-08-19
 owner: President
 
 roleName: Technician
-openStatus: open
+openStatus: filled
 order: 70
 
 purpose: >-
