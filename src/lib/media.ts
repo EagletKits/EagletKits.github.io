@@ -305,6 +305,35 @@ export const MEDIA = {
       'are breadboard-based.',
   },
 
+  /* ---- Software — screenshots of Eaglets Code ------------------------------
+     Captured from the app itself (version 1.1.0, 27 November 2026). Interface
+     only: no people, no names, no photographs. Retake them when the app's
+     look changes so the page never shows a screen students won't see.
+     ------------------------------------------------------------------------ */
+  softwareBlocksSimulator: {
+    file: '06-software/eaglets-code-app-blocks-simulator.jpg',
+    alt:
+      'Eaglets Code in Blocks mode. An "Obstacle Detection" program built from coloured blocks ' +
+      'drives forward with green lights until something is closer than 15 cm, then stops and ' +
+      'turns the lights red. On the right, the Simulator shows a practice robot driving across ' +
+      'a grid toward a box, with its eight LEDs lit green.',
+    permission: 'cleared',
+    sourceEvent: 'Screenshot of Eaglets Code 1.1.0, November 2026',
+    driveFileId: 'none (screenshot of the app)',
+    brief: 'Eaglets Code in Blocks mode, with the Simulator running.',
+  },
+  softwareCodeShell: {
+    file: '06-software/eaglets-code-app-code-shell.jpg',
+    alt:
+      'Eaglets Code in Code mode, showing the same program as MicroPython. Below the editor, ' +
+      'the Shell has answered 2 + 2 with 4 and printed "Hello from the robot!". The robot ' +
+      'panel on the right says Connected, with Files and Disconnect buttons.',
+    permission: 'cleared',
+    sourceEvent: 'Screenshot of Eaglets Code 1.1.0, November 2026',
+    driveFileId: 'none (screenshot of the app)',
+    brief: 'Eaglets Code in Code mode, with the Shell.',
+  },
+
   /* ---- Homepage — identifiable students ------------------------------------
      Every asset below is blocked. Set `permission: "cleared"` only after an
      adult program owner confirms the applicable media release covers public

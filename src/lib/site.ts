@@ -205,7 +205,7 @@ export const PRIMARY_NAV = [
 ] as const;
 
 export const PRIMARY_ACTION = {
-  label: 'Bring Eaglets to Your School',
+  label: 'Bring Eaglets to your school',
   href: '/programs/host',
 } as const;
 
@@ -232,6 +232,7 @@ export const FOOTER_NAV = [
     heading: 'Learn',
     links: [
       { label: 'The kit', href: '/kit' },
+      { label: 'Software', href: '/software' },
       { label: 'Tutorials', href: '/resources/tutorials' },
       { label: 'Troubleshooting', href: '/resources/troubleshooting' },
       { label: 'Curriculum', href: '/resources/curriculum' },
