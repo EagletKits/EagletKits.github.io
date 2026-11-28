@@ -115,9 +115,11 @@ before. Two problems were fixed while syncing:
   It now has plain blue placeholder squares (no logo), and its README says to
   replace them.
 
-Its deploy workflow is disabled and it has no Pages site, **on purpose**:
-turning it on would publish a second copy of the Eaglets site with
-placeholder images.
+It has no Pages site, **on purpose**: turning one on would publish a second
+copy of the Eaglets site with placeholder images. Its workflow runs the checks
+on every push, and the deploy step only runs if the repository variable
+`DEPLOY_PAGES` is `true` (it is not set). Before 28 November 2026 the deploy
+step ran anyway and failed, which put a red mark on every commit.
 
 ### 7. Second design pass: less template, more Eaglets
 
@@ -156,6 +158,9 @@ Don't raise a ceiling to make a page pass; read the script's header first.
 | Site | `b0e9355` | Plain-language copy across the site |
 | Site | `6c17bb2` | Two stray trailing spaces |
 | Mirror | `bb81bb6` | Design, copy, `/software`, `.gitignore`, placeholder icons |
+| Site | `36055f9` | Second design pass and `check:design` (section 7) |
+| Mirror | `42ac0b2` | Same design pass |
+| Mirror | latest | Pages deploy made opt-in (`DEPLOY_PAGES`) |
 | App | `v1.1.0` | Release and installers |
 
 ---
