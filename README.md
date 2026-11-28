@@ -3,7 +3,9 @@
 Student-led robotics education for grades 3–8. Astro + TypeScript + Tailwind,
 static output.
 
-**New here? Read [HANDOFF.md](HANDOFF.md) first** — it covers what blocks launch,
+**New here? Read [HANDOFF.md](HANDOFF.md) first**, then
+[HANDOFF-NOVEMBER-2026.md](HANDOFF-NOVEMBER-2026.md) for the November 2026
+refresh (design, copy, Eaglets Code downloads, the custom-domain checklist). HANDOFF.md covers what blocks launch,
 how the content system works, and what still needs a human decision.
 [IMAGES.md](IMAGES.md) is the photography status and shot list.
 [SECURITY.md](SECURITY.md) has two live credential exposures that need action.
