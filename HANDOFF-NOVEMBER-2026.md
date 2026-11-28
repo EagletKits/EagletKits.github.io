@@ -119,6 +119,34 @@ Its deploy workflow is disabled and it has no Pages site, **on purpose**:
 turning it on would publish a second copy of the Eaglets site with
 placeholder images.
 
+### 7. Second design pass: less template, more Eaglets
+
+Done on the `design/less-template` branch after comparing the site against
+well-known education and maker sites and against what makes a site read as
+AI-generated. The copy was already fine; the structure was the giveaway, with
+every section built the same way.
+
+- **Heading font is Recursive** (Casual axis at 0.6), self-hosted from
+  `@fontsource-variable/recursive`. Body text is still Inter.
+- **Small labels above headings were removed** site-wide where they only
+  repeated the heading ("How it works" over "How a camp works"). Labels that
+  carry information stay: a date, a program format, a role over a name.
+- **Boxes are for things, not groups.** A program, a person, a download or a
+  news item gets a card. Values, steps, formats and needs are separated by a
+  rule and space instead.
+- **Homepage:** one button in the hero; no filler cards beside a lone program;
+  a V1 → V3.6 photo row of the kit's own history; the closing call-to-action
+  band before the footer removed (it repeated the hero). Corners are 6px
+  everywhere instead of 12px.
+- **Fonts are never inlined** (`astro.config.mjs`): Vite turned a 3 KB font
+  subset into a `data:` URL, which the CSP blocks.
+
+**The rule is enforced.** `npm run check:design` (in CI and `npm run verify`)
+counts labels-above-headings and boxed elements on every built page against
+ceilings in `scripts/design-budget.json`. Going over fails the build. If you
+remove some, run `npm run check:design -- --update` to lower the ceilings.
+Don't raise a ceiling to make a page pass; read the script's header first.
+
 ### Commits
 
 | Repository | Commit | What |
