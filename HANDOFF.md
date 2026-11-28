@@ -2,6 +2,11 @@
 
 Built against the *Eaglets Website Rebuild Blueprint* (August 7, 2026), all 33 sections.
 
+> **November 2026:** the design, copy and Eaglets Code downloads were updated,
+> and the deploy workflow (switched off by GitHub for inactivity) was turned
+> back on. See [HANDOFF-NOVEMBER-2026.md](HANDOFF-NOVEMBER-2026.md), which also
+> has the custom-domain checklist.
+
 ---
 
 ## What the 8 August 2026 accuracy sweep changed
