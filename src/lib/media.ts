@@ -219,7 +219,7 @@ export const MEDIA = {
     brief: 'Kit V4, the Uno R3 build with its lid off.',
     notes:
       'Checked 27 December 2026: hardware only, no people, no location or camera ' +
-      'metadata. Jamal must confirm before the first public deploy.',
+      'metadata. Jamal approved it for publication the same day.',
   },
   kitV5: {
     file: '03-kit-and-engineering/kit-version-5.jpg',
@@ -230,7 +230,7 @@ export const MEDIA = {
     brief: 'Kit V5, the Pico build with its lid off.',
     notes:
       'Checked 27 December 2026: hardware only, no people, no location or camera ' +
-      'metadata. Jamal must confirm before the first public deploy.',
+      'metadata. Jamal approved it for publication the same day.',
   },
   kitAssemblyCloseUp: {
     file: '03-kit-and-engineering/kit-assembly-close-up.jpg',

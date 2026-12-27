@@ -29,8 +29,9 @@
  *    three carts, with a separate column listing the ones that do not work.
  *    That comfortably covers a camp cohort; the 2026 winter camp enrolled
  *    twenty-six students. The single refurbished laptop in the Bill of
- *    Materials is an addition for instructors, not the whole supply. No change
- *    needed to the answer below.
+ *    Materials is an addition for instructors, not the whole supply.
+ *    UPDATED 27 December 2026: Jamal says winter camps are the exception.
+ *    Eaglets does not supply laptops for those.
  *
  * 2. The free-versus-$50 split may be drawn along the wrong axis. The answers
  *    below split by LOCATION: free in partner communities, $50 at Allen. The
@@ -41,6 +42,8 @@
  *    location rule cannot account for. If the real rule is "grant-funded summer
  *    camps are free, winter camps at the STEAM Center charge", say that instead
  *    — it is simpler and it survives the next Allen summer camp.
+ *    UPDATED 27 December 2026: Jamal says $50 was the last camp's price and the
+ *    next one is not decided.
  */
 
 export interface FaqItem {
@@ -74,16 +77,16 @@ export const GLOBAL_FAQ: FaqItem[] = [
   {
     topic: 'logistics',
     q: 'Does my child need to bring a laptop?',
-    a: 'No. We provide a laptop for each student during the session, with all tools, parts and printed materials.',
+    a: 'Only for winter camps. At other camps, we lend each student a laptop during the session. We always provide tools, parts and printed materials.',
   },
   {
     topic: 'cost',
     q: 'What does it cost?',
-    a: 'Grants make camps in partner communities free for students. Sessions at the Allen ISD STEAM Center have cost $50, which covers the robot kit and all supplies. Each program page lists its cost.',
+    a: 'Grants make camps in partner communities free for students. Our last camp at the Allen ISD STEAM Center cost $50, including the robot kit and all supplies. We haven’t set the next price.',
   },
   {
     topic: 'cost',
-    q: 'What if we can’t pay $50?',
+    q: 'What if we can’t pay the fee?',
     a: 'We’ll waive the fee if you ask. We don’t ask for proof of need on a public form.',
   },
   {
