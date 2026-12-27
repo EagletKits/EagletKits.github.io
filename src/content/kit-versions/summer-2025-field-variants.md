@@ -1,8 +1,8 @@
 ---
 title: The summer 2025 field variants
 summary: >-
-  Three breadboard-based kits, redesigned mid-season after the circuit boards
-  failed, so that every booked camp still ran.
+  When the circuit boards failed, we redesigned the kit midseason. We made
+  three versions with breadboards and ran every scheduled camp.
 publishState: review
 updated: 2026-08-08
 owner: Hardware and Electronics Officer

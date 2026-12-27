@@ -24,59 +24,59 @@ import { href } from '../lib/paths';
 */
 const routes = [
   {
-    label: 'Program registration question',
+    label: 'Registration',
     email: CONTACTS.general,
     subject: 'Registration question',
-    body: 'Dates, eligibility, what to bring, or anything about signing up.',
+    body: 'Dates, eligibility, sign-up and what to bring.',
     link: { label: 'Current programs', href: '/programs/current' },
   },
   {
-    label: 'Host a program',
+    label: 'Hosting a camp',
     email: CONTACTS.hostAProgram,
     subject: 'Hosting inquiry',
-    body: 'Schools, libraries, youth programs, and community organizations.',
-    link: { label: 'What hosting involves', href: '/programs/host' },
+    body: 'For schools, libraries, youth programs and community organizations.',
+    link: { label: 'Hosting a camp', href: '/programs/host' },
   },
   {
-    label: 'Volunteer or membership',
+    label: 'Volunteering',
     email: CONTACTS.volunteer,
     subject: 'Volunteering with Eaglets',
-    body: 'Students who want to build, test, or teach.',
-    link: { label: 'What volunteers do', href: '/get-involved/volunteer' },
+    body: 'For students who want to build, test or teach.',
+    link: { label: 'Volunteering', href: '/get-involved/volunteer' },
   },
   {
     label: 'Leadership roles',
     email: CONTACTS.general,
     subject: 'Leadership role question',
-    body: 'Questions about future leadership openings or the officer team.',
-    link: { label: 'Role availability', href: '/get-involved/officers' },
+    body: 'Current officers and openings.',
+    link: { label: 'Officer roles', href: '/get-involved/officers' },
   },
   {
     label: 'Sponsorship or grants',
     email: CONTACTS.sponsor,
-    subject: 'Sponsorship enquiry',
-    body: 'Businesses, foundations, and individuals who want to fund kits or programs.',
-    link: { label: 'How sponsorship works', href: '/get-involved/sponsor' },
+    subject: 'Sponsorship inquiry',
+    body: 'For businesses, foundations and people who want to fund kits or camps.',
+    link: { label: 'Sponsorship', href: '/get-involved/sponsor' },
   },
   {
     label: 'Media or partnership',
     email: CONTACTS.press,
-    subject: 'Media enquiry',
-    body: 'Journalists, interview requests, fact checking, and partnership proposals.',
-    link: { label: 'Coverage so far', href: '/impact/news' },
+    subject: 'Media inquiry',
+    body: 'Interviews, fact checking and partnerships.',
+    link: { label: 'News coverage', href: '/impact/news' },
   },
   {
     label: 'Accessibility and accommodations',
     email: CONTACTS.accessibility,
     subject: 'Accommodation request',
-    body: 'A program accommodation, or a barrier using this website. Handled privately.',
+    body: 'Ask for help at a camp or report a problem using this website. We keep your request private.',
     link: { label: 'Accessibility statement', href: '/accessibility' },
   },
   {
     label: 'Website correction',
     email: CONTACTS.general,
     subject: 'Website correction',
-    body: 'Something here is wrong, out of date, or broken. Please tell us.',
+    body: 'Tell us what’s wrong, outdated or broken.',
   },
 ];
 ---
@@ -86,16 +86,16 @@ const routes = [
   description="How to reach Eaglets about programs, hosting, sponsorship, volunteering, accessibility, or press."
 >
   <PageHero
-    title="Get in touch"
-    intro="Everything below reaches the same shared Eaglets inbox, which the officers monitor. Choose the heading closest to your question and the subject line will route it to the right person."
+    title="Contact us"
+    intro="We share one inbox and use the subject line to route your email."
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
   />
 
   <Section>
-    <ul class="grid gap-6 md:grid-cols-2">
+    <ul class="grid gap-x-12 gap-y-10 md:grid-cols-2">
       {
         routes.map((route) => (
-          <li class="flex h-full flex-col rounded-card border border-border bg-white p-7 shadow-card">
+          <li class="border-t-2 border-ink pt-5">
             <h2 class="text-h3">{route.label}</h2>
             <p class="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">
               {route.body}
@@ -127,20 +127,19 @@ const routes = [
   {/* --- Safeguarding note ------------------------------------------------ */}
   <Section tone="soft">
     <div class="max-w-3xl">
-      <h2 class="text-h2">A note on privacy</h2>
+      <h2 class="text-h2">Student privacy</h2>
       <p class="mt-4 leading-relaxed text-ink-muted">
-        Most Eaglets members are minors, and our programs serve students in
-        grades 3 through 8. Please do not send student names, contact details,
-        photographs, or any medical or health information by email.
+        Most Eaglets members are minors and campers are in grades 3 through 8.
+        Please do not email student names, contact details, photographs, or any
+        medical or health information.
       </p>
       <p class="mt-4 leading-relaxed text-ink-muted">
-        If your student needs an accommodation to take part in a program, tell us
-        what support would help. You never need to share a diagnosis or medical
-        records with us.
+        If your student needs an accommodation, tell us what support would help.
+        You never need to share a diagnosis or medical records.
       </p>
       <p class="mt-4 leading-relaxed text-ink-muted">
-        Registration and consent are handled by the school or organization
-        hosting each program, through their own process.
+        The school or organization hosting each program handles registration and
+        consent.
       </p>
       <p class="mt-6">
         <a

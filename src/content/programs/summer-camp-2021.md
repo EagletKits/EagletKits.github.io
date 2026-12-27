@@ -2,7 +2,7 @@
 title: Summer Robotics Camp 2021
 summary: >-
   A five-day online camp where rising 5th and 6th graders built and programmed
-  custom 3D-printed Arduino robot kits from home.
+  3D-printed Arduino robot kits at home.
 publishState: published
 updated: 2026-08-07
 owner: President
@@ -28,11 +28,6 @@ sessions:
 # recorded, so only the one date is listed.
 ---
 
-Eaglets' first summer camp ran entirely online. Every student received a robot
-kit to build at home, then learned what each component did and how to program
-the robot to perform driving maneuvers.
+At Eaglets’ first summer camp, each student received a robot kit, learned what each part did and programmed the robot to drive.
 
-Running a build-along camp remotely, with no instructor able to reach across the
-table and fix a wire, taught the team more about instruction design than any
-in-person session would have. It is the reason later kits are built around
-connections a student can trace themselves.
+Online, instructors couldn’t fix a wire for a student. In later kits, students can trace the connections themselves.

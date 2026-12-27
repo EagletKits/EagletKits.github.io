@@ -13,13 +13,7 @@ export const SITE_LONG_NAME = 'Eaglets robotics education program';
  * legal language exists.
  */
 export const SITE_DESCRIPTION =
-  'Eaglets is a student-led robotics education program that expands access to ' +
-  'hands-on STEAM learning for students in grades 3 through 8 through custom ' +
-  'robot kits, camps, curriculum, and community partnerships.';
-
-/** Shorter form for meta descriptions and cards. */
-export const SITE_TAGLINE =
-  'Student-built robot kits, coding, electronics, and hands-on engineering for grades 3-8.';
+  'High school students in Allen, Texas, design robot kits and teach robotics camps for grades 3 through 8.';
 
 /**
  * Contacts are role-based, never personal. Section 12.4 notes the packet
@@ -192,20 +186,19 @@ export const SOCIAL = [
 */
 
 /**
- * Section 7.1: six items plus one high-priority action. The action is rendered
- * as a button, not a seventh link.
+ * Section 7.1: six items plus one high-priority action, set last in the header.
  */
 export const PRIMARY_NAV = [
   { label: 'Programs', href: '/programs' },
-  { label: 'The Kit', href: '/kit' },
+  { label: 'The kit', href: '/kit' },
   { label: 'Impact', href: '/impact' },
-  { label: 'Get Involved', href: '/get-involved' },
+  { label: 'Get involved', href: '/get-involved' },
   { label: 'About', href: '/about' },
   { label: 'Resources', href: '/resources' },
 ] as const;
 
 export const PRIMARY_ACTION = {
-  label: 'Bring Eaglets to your school',
+  label: 'Host a camp',
   href: '/programs/host',
 } as const;
 
@@ -216,7 +209,7 @@ export const FOOTER_NAV = [
     links: [
       { label: 'All programs', href: '/programs' },
       { label: 'Current and upcoming', href: '/programs/current' },
-      { label: 'Host a program', href: '/programs/host' },
+      { label: 'Host a camp', href: '/programs/host' },
       { label: 'Camp Code 2025', href: '/programs/camp-code-2025' },
     ],
   },

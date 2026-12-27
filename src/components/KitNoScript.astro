@@ -1,0 +1,7 @@
+---
+/* Goes in <head>. Hides controls that need JavaScript and shows every older kit.
+   Tailwind hides [hidden] with !important inside a layer, and for !important the
+   earliest layer wins. This one is declared before any stylesheet, so it wins. */
+---
+
+<noscript set:html={'<style>@layer no-js{.panel,.lab-lane,.hero .labels,.leads,.run,.shelf,.case,#result{display:none!important}.kits article[hidden]{display:grid!important}}.kits{display:grid;gap:48px}</style>'} />

@@ -17,21 +17,21 @@ import { externalLinkAttrs } from '../../lib/paths';
 const partners = visible(await getCollection('partners'));
 
 const CATEGORIES = [
-  { key: 'program-host', label: 'Program hosts', body: 'Schools and organizations that have hosted an Eaglets program.' },
-  { key: 'funding-partner', label: 'Funding partners', body: 'Organizations whose funding made programs possible.' },
-  { key: 'education-partner', label: 'Education partners', body: 'Districts and educational bodies Eaglets works alongside.' },
-  { key: 'technical-partner', label: 'Technical partners', body: 'Robotics teams and technical collaborators.' },
-  { key: 'media-coverage', label: 'Media', body: 'Outlets that have covered Eaglets programs.' },
+  { key: 'program-host', label: 'Program hosts', body: 'They have hosted an Eaglets program.' },
+  { key: 'funding-partner', label: 'Funding partners', body: 'They have paid for programs.' },
+  { key: 'education-partner', label: 'Education partners', body: 'They work with us on education.' },
+  { key: 'technical-partner', label: 'Technical partners', body: 'They work with us on robots.' },
+  { key: 'media-coverage', label: 'Media', body: 'They have covered Eaglets programs.' },
 ] as const;
 ---
 
 <BaseLayout
   title="Partners"
-  description="The schools, funders, and organizations Eaglets works with, and exactly how each relationship works."
+  description="The schools, funders and organizations that work with Eaglets."
 >
   <PageHero
     title="Partners"
-    intro="Eaglets programs happen because other organizations host them, fund them, or work alongside the team. Each partner plays a different part."
+    intro="Our partners host and fund camps."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'About', href: '/about' },
@@ -78,36 +78,17 @@ const CATEGORIES = [
         </div>
       ) : (
         <div class="max-w-3xl">
-          <p class="text-body-lg leading-relaxed text-ink-muted">
-            Eaglets has worked with school districts, community sites, robotics
-            organizations, and funders across Texas. Each of those relationships
-            is being written up with the organization involved, so that each description is one they have approved.
-          </p>
-          <p class="mt-5 leading-relaxed text-ink-muted">
-            In the meantime, the impact and Camp Code pages describe the work
-            itself, with a source for every figure.
+          <p class="text-body-lg text-ink-muted">
+            Eaglets works with school districts, community sites, robotics
+            organizations and funders across Texas. We’ll list each partner after
+            it approves its description.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <Button href="/impact">See the impact page</Button>
+            <Button href="/impact">Our impact</Button>
             <Button href="/programs/camp-code-2025" variant="secondary">Camp Code 2025</Button>
           </div>
         </div>
       )
     }
-  </Section>
-
-  <Section tone="soft">
-    <div class="max-w-3xl">
-      <h2 class="text-h2">Working with Eaglets</h2>
-      <p class="mt-4 leading-relaxed text-ink-muted">
-        If your organization wants to host a program, fund one, or collaborate on
-        curriculum, the fastest route is a short email describing what you have
-        in mind.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <Button href="/programs/host">Host a program</Button>
-        <Button href="/get-involved/sponsor" variant="secondary">Sponsor Eaglets</Button>
-      </div>
-    </div>
   </Section>
 </BaseLayout>

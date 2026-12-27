@@ -33,13 +33,13 @@ export const GET: APIRoute = () =>
         display: 'standalone',
         /*
           background_color paints the splash before first render, so it is the
-          brand midnight rather than white — a white flash into a dark header
+          brand blue rather than white — a white flash into a dark header
           reads as a loading bug. theme_color matches the <meta name="theme-color">
           in BaseLayout; the two disagreeing is a classic cause of a mismatched
           status bar on Android.
         */
-        background_color: '#0B1633',
-        theme_color: '#0B1633',
+        background_color: '#0058BD',
+        theme_color: '#0058BD',
         icons: [
           {
             src: href('/favicon-192.png'),

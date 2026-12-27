@@ -9,8 +9,8 @@ name: Jamal Mammadzada
 role: President
 group: leadership
 responsibility: >-
-  Leads the organization, owns partnerships and program planning, and is
-  accountable for what this site publishes.
+  Leads Eaglets, plans programs and partnerships, and is responsible for
+  what we publish here.
 nameApprovedForPublication: true
 order: 10
 # No roleBasedEmail. This previously pointed at hello@eagletkits.com — a domain

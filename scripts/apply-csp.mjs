@@ -24,8 +24,8 @@
  *
  * BaseLayout emits the policy with a literal `{{INLINE_SCRIPT_HASHES}}` token
  * inside script-src. This script replaces that token in every built .html file
- * with the hashes it finds in that file. A page with no inline scripts gets
- * `'none'`.
+ * with the hashes it finds in that file. A page with no inline scripts
+ * keeps just the `'self'` that BaseLayout wrote.
  *
  * If a page is served with the placeholder still in it, the CSP is malformed
  * and scripts break — so a missed replacement must be loud. This exits non-zero
@@ -98,7 +98,7 @@ for (const file of files) {
     return `'sha256-${h}'`;
   });
 
-  const value = hashes.length ? [...new Set(hashes)].join(' ') : "'none'";
+  const value = [...new Set(hashes)].join(' ');
   writeFileSync(file, html.split(PLACEHOLDER).join(value), 'utf8');
   patched++;
 }
@@ -116,7 +116,7 @@ console.log('  Content-Security-Policy sealed');
 console.log('  ------------------------------------------------------------');
 console.log(`  ${patched} of ${files.length} HTML file(s) patched`);
 if (hashCounts.size === 0) {
-  console.log("  no inline scripts found — script-src is 'none'");
+  console.log("  no inline scripts found — script-src is 'self'");
 } else {
   for (const [h, count] of [...hashCounts].sort((a, b) => b[1] - a[1])) {
     console.log(`  sha256-${h}  (${count} page${count === 1 ? '' : 's'})`);

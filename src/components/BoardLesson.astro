@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import board from '../assets/kit3d/board.webp';
+import top from '../assets/kit3d/top.webp';
+import { href } from '../lib/paths';
+
+interface Props {
+  /** Where "Write your own rule" goes. The game is on the homepage. */
+  game?: string;
+}
+const { game = '#challenge' } = Astro.props;
+---
+
+<section id="lesson" class="lesson">
+  <div class="wide">
+    <h2>When does the robot&nbsp;stop?</h2>
+    <div class="lab-lane">
+      <label for="wall">Slide the wall toward the robot</label>
+      <div class="lane">
+        <Image src={top} widths={[240]} sizes="168px" loading="lazy" alt="" />
+        <div class="floor">
+          <span class="mark" aria-hidden="true">10&nbsp;cm</span>
+          <input type="range" id="wall" min="2" max="60" step="1" value="42" />
+        </div>
+      </div>
+    </div>
+    <div class="bench" id="bench">
+      <ol class="path">
+        <li data-step="0"><h3>Sensor</h3><p><strong id="r-distance">42&nbsp;cm away</strong> <span id="r-echo">The echo returned in 2.4&nbsp;ms.</span></p></li>
+        <li data-step="1"><h3>Pico</h3><p><strong id="r-ask">Is 42 less than 10?</strong> <span id="r-answer">No. Keep driving.</span></p></li>
+        <li data-step="2"><h3>Motor driver</h3><p><strong id="r-motors">Motors on</strong> <span id="r-power">Both wheels get power.</span></p></li>
+      </ol>
+      <div class="board">
+        <Image class="poster" src={board} widths={[480, 900]} sizes="(min-width: 60rem) 50vw, 100vw" quality={80} loading="lazy" alt="Dark green circuit board with a sensor socket at the top, a Pico at lower left and a blue motor driver on the right." />
+        <canvas id="board-view" tabindex="0" role="img" aria-label="V6.2 circuit board in 3D. Drag or use arrow keys to turn it. Press Home to reset."></canvas>
+      </div>
+      <svg class="leads" id="wires" aria-hidden="true"></svg>
+      <p class="note">
+        The V6.2 board is a prototype. It hasn’t run on a robot yet. Readings are simulated. <a href={game.startsWith('#') ? game : `${href(game.split('#')[0]!)}#${game.split('#')[1]}`}>Write your own rule</a>
+      </p>
+    </div>
+  </div>
+</section>

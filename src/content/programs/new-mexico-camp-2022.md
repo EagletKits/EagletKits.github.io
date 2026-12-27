@@ -1,8 +1,8 @@
 ---
 title: Summer New Mexico Camp 2022
 summary: >-
-  A free three-day camp at a Native American reservation in New Mexico, where
-  more than 30 students learned the basics of programming and engineering.
+  A free three-day camp for more than 30 students on a Native American
+  reservation in New Mexico.
 publishState: published
 updated: 2026-08-07
 owner: President
@@ -10,7 +10,7 @@ owner: President
 status: completed
 mediaKey: kitV2
 caseStudy: true
-format: Three-day camp, free of charge
+format: Free three-day camp
 grades:
   low: 4
   high: 6
@@ -32,13 +32,4 @@ sessions:
 # community's agreement, not just Eaglets' recollection.
 ---
 
-Eaglets travelled to a Native American reservation in New Mexico to run a
-three-day camp, free of charge, for more than 30 students in grades 4 through 6.
-Students worked with Arduino kits and learned the basics of electrical
-engineering and programming.
-
-It is a clear example of what the program is for. The
-organization's own description of its mission puts it plainly: reaching students
-from all backgrounds, especially those who are financially challenged. Getting
-kits and instructors to a community several states away, at no cost to the
-students, is what that commitment costs in practice.
+Students in grades 4 through 6 used Arduino kits to learn the basics of electrical engineering and programming.

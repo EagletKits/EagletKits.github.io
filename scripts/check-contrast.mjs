@@ -31,6 +31,35 @@ function readTokens(css) {
   return tokens;
 }
 
+/** The robot sections keep their own colours in kit.css, written as oklch(L% C H). */
+function readKitTokens(css) {
+  const tokens = new Map();
+  for (const [, name, L, C, H] of css.matchAll(/--color-([a-z0-9-]+): oklch\(([\d.]+)% ([\d.]+) ([\d.]+)\);/g)) {
+    tokens.set(`kit:${name}`, oklchToHex(L / 100, +C, (H * Math.PI) / 180));
+  }
+  return tokens;
+}
+
+/** Oklab matrices from CSS Color 4, section 10. */
+function oklchToHex(L, C, h) {
+  const a = C * Math.cos(h);
+  const b = C * Math.sin(h);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const linear = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ];
+  const byte = (v) => {
+    const c = Math.min(1, Math.max(0, v));
+    const g = c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+    return Math.round(g * 255).toString(16).padStart(2, '0');
+  };
+  return `#${linear.map(byte).join('')}`;
+}
+
 function hexToRgb(hex) {
   let h = hex.replace('#', '');
   if (h.length === 3) h = h.split('').map((c) => c + c).join('');
@@ -112,6 +141,19 @@ const PAIRS = [
   ['--color-border-strong', '--color-white', 'ui', 'Input border on card'],
   ['--color-border-strong', '--color-warm-white', 'ui', 'Input border on page background'],
   ['--color-electric-ink', '--color-warm-white', 'ui', 'Focus ring on page background'],
+
+  // Robot sections (src/styles/kit.css)
+  ['kit:on-dark', 'kit:bracket', 'text', 'Hero: text'],
+  ['kit:on-dark-2', 'kit:bracket', 'text', 'Hero: slider stops'],
+  ['kit:on-dark', 'kit:bracket-deep', 'text', 'Hero: part labels'],
+  ['kit:birch', 'kit:bracket', 'ui', 'Hero: slider handle'],
+  ['kit:tyre', 'kit:motor', 'text', 'Yellow button, camp facts, selected label'],
+  ['kit:tyre', 'kit:motor-2', 'text', 'Yellow button hover'],
+  ['kit:tyre', 'kit:floor', 'text', 'Older kits: text'],
+  ['kit:tyre', 'kit:post', 'text', 'Board lesson: text'],
+  ['kit:tyre', 'kit:post-2', 'text', 'Board lesson: text in the lane'],
+  ['kit:on-dark', 'kit:go', 'text', 'Game: green light'],
+  ['kit:on-dark', 'kit:halt', 'text', 'Game: red light'],
 ];
 
 // Documented failures of the raw blueprint hues. These are asserted to FAIL so
@@ -125,7 +167,8 @@ const KNOWN_UNSAFE_AS_TEXT = [
 ];
 
 const css = readFileSync(cssPath, 'utf8');
-const tokens = readTokens(css);
+const kitCss = readFileSync(resolve(here, '../src/styles/kit.css'), 'utf8');
+const tokens = new Map([...readTokens(css), ...readKitTokens(kitCss)]);
 
 let failures = 0;
 let surprises = 0;

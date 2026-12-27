@@ -16,11 +16,10 @@ const resources = visible(await getCollection('resources')).filter((r) =>
 
 <BaseLayout
   title="Troubleshooting"
-  description="Fixes for the most common Eaglets robot problems, organized by symptom."
+  description="Fixes for common Eaglets robot problems."
 >
   <PageHero
     title="Troubleshooting"
-    intro="Organized by symptom: start with what you are seeing."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'Resources', href: '/resources' },
@@ -46,25 +45,21 @@ const resources = visible(await getCollection('resources')).filter((r) =>
 
   <Section tone="soft">
     <div class="max-w-3xl">
-      <h2 class="text-h2">Where to start</h2>
-      <p class="mt-4 leading-relaxed text-ink-muted">
-        Almost every fault is one of three things: power, a connection, or code
-        doing exactly what you wrote rather than what you meant. Work through
-        them in that order.
-      </p>
-      <p class="mt-5 leading-relaxed text-ink-muted">
-        Two problems are easy to miss. A weak battery does not look like a flat one: the wheel simply resists more in one direction than the other, which you
-        can feel by hand before you reach for a meter. And if your computer
-        cannot see the Pico at all, the usual cause is not the cable but the
-        board shorting through the breadboard beneath it.
-      </p>
-      <p class="mt-5 leading-relaxed text-ink-muted">
-        Read error messages carefully. They
-        generally state what is wrong on the first line and where it happened on
-        the next. In Python, indentation groups lines the way brackets do
-        elsewhere, so an inconsistent indent is a real syntax error, and a tab followed by a space will fail even though it
-        looks correct.
-      </p>
+      <h2 class="text-h2">Check these first</h2>
+      <dl class="mt-6 space-y-6">
+        <div>
+          <dt class="font-display text-h3 font-bold">Power</dt>
+          <dd class="mt-1 text-ink-muted">Turn each wheel by hand. If it resists more in one direction, the battery may be weak.</dd>
+        </div>
+        <div>
+          <dt class="font-display text-h3 font-bold">Connections</dt>
+          <dd class="mt-1 text-ink-muted">If your computer can’t see the Pico, the board is often shorting through the breadboard under it.</dd>
+        </div>
+        <div>
+          <dt class="font-display text-h3 font-bold">Code</dt>
+          <dd class="mt-1 text-ink-muted">Check the error message for the problem and line number. In Python, check for uneven indentation and a mix of tabs and spaces.</dd>
+        </div>
+      </dl>
     </div>
   </Section>
 </BaseLayout>

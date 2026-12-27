@@ -2,40 +2,23 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
-import Button from '../../components/Button.astro';
 import Figure from '../../components/Figure.astro';
 
 const values = [
-  {
-    name: 'Student-Led',
-    behaviour: 'Students design the kit, create the learning activities, teach the sessions, and run the program, with appropriate adult oversight.',
-    test: 'Students write the curriculum and teach it.',
-  },
-  {
-    name: 'Accessibility',
-    behaviour: 'Programs are built to welcome students who are new to robotics, with clear prerequisites, transparent costs, and a real path to request an accommodation.',
-    test: 'Each program page lists grades, cost, and requirements, so families can decide without having to email us.',
-  },
-  {
-    name: 'Community Impact',
-    behaviour: 'Eaglets works with schools and community organizations to bring hands-on learning to students where they already are.',
-    test: 'Camps run at partner schools and community sites, close to where students live.',
-  },
-  {
-    name: 'Innovation',
-    behaviour: 'The team tests its hardware, software, curriculum, and teaching methods, and improves them based on what happens at camps.',
-    test: 'Each kit revision fixes a problem found at a camp.',
-  },
+  { name: 'Student leadership', body: 'Students design the kit, write the curriculum, teach and run the program, with adult oversight.' },
+  { name: 'Accessibility', body: 'Each program page lists grades, cost and requirements. Families can ask for an accommodation.' },
+  { name: 'Local camps', body: 'Camps run at partner schools and community sites near where students live.' },
+  { name: 'Kit improvements', body: 'Each new kit fixes problems found at camp.' },
 ];
 ---
 
 <BaseLayout
-  title="Our Story and Values"
-  description="How Eaglets started, what it stands for, and how those values show up in the work."
+  title="Our story and values"
+  description="How five high school students started Eaglets in 2020."
 >
   <PageHero
     title="Our story"
-    intro="Eaglets was started in 2020 by five high school students who wanted younger kids to build robots, not just watch them."
+    intro="Five high school juniors started Eaglets in 2020 so younger students could build robots."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'About', href: '/about' },
@@ -46,32 +29,17 @@ const values = [
   <Section>
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
       <div class="max-w-3xl">
-        <p class="text-body-lg leading-relaxed">
-          Eaglets began in 2020 with five students in their junior year of high school. They had noticed that robotics demonstrations were easy to find, but chances to build a robot yourself were not.
+        <p class="text-body-lg">
+          Younger students often saw robotics demonstrations but rarely got to build anything themselves.
         </p>
-        <p class="mt-5 leading-relaxed text-ink-muted">
-          They had limited resources and no existing programme to copy. By the
-          account of one of the founders, they scraped together what they could
-          to get a first camp running, and the structure arrived only later, once
-          enough people had joined to make it necessary. Disagreement was
-          constant in that first year: five people with strong views on how the
-          thing should grow. Learning to resolve it rather than route around
-          it is remembered as one of the more valuable parts of the experience.
+        <p class="mt-5 text-ink-muted">
+          They had few resources and no program to copy. One founder remembers scraping together what they could for the first camp and arguing often about how to grow.
         </p>
-        <p class="mt-5 leading-relaxed text-ink-muted">
-          What they built was a robot simple enough for a younger student to
-          assemble, wire, program, test, and improve. The first version was
-          rough. Assembly consumed most of the session and left almost no time
-          for the programming the camp existed to teach. Every version since has tried to shorten assembly and leave more time for programming.
+        <p class="mt-5 text-ink-muted">
+          The first robot took most of a session to build and left little time for programming. With each redesign, students have tried to cut assembly time.
         </p>
-        <p class="mt-5 leading-relaxed text-ink-muted">
-          The kit is now several generations on, and each generation exists
-          because the previous one broke, confused someone, or ran out of battery
-          partway through a challenge. The project grew into camps across Texas,
-          a written curriculum, and outreach at schools.
-        </p>
-        <p class="mt-5 leading-relaxed text-ink-muted">
-          None of today’s officers were there in 2020. Each year’s officers hand Eaglets on to the next group, and students still do all of the work.
+        <p class="mt-5 text-ink-muted">
+          Eaglets has since run camps across Texas and written its own curriculum. New officers take over each year.
         </p>
 
         {/*
@@ -97,45 +65,20 @@ const values = [
         */}
       </div>
 
-      <Figure asset="kitV1" ratio="portrait" caption="The first generation." sizes="(min-width: 1024px) 35vw, 100vw" />
+      <Figure asset="kitV1" ratio="natural" caption="Kit V1" sizes="(min-width: 1024px) 35vw, 100vw" />
     </div>
   </Section>
 
   <Section tone="soft" title="Our values">
-    <p class="mb-8 max-w-3xl leading-relaxed text-ink-muted">
-      These are the four values Eaglets states in its own sponsorship materials.
-      Under each one is what it looks like in practice.
-    </p>
-    <ul class="space-y-10">
+    <dl class="grid gap-x-12 gap-y-8 md:grid-cols-2">
       {
         values.map((value) => (
-          <li class="border-t-2 border-ink pt-6">
-            <div class="grid gap-6 lg:grid-cols-[14rem_1fr] lg:gap-10">
-              <h2 class="text-h3">{value.name}</h2>
-              <div>
-                <p class="leading-relaxed">{value.behaviour}</p>
-                <p class="mt-3 border-l-2 border-spark pl-4 text-[0.9375rem] italic text-ink-muted">
-                  {value.test}
-                </p>
-              </div>
-            </div>
-          </li>
+          <div>
+            <dt class="font-display text-h3 font-bold">{value.name}</dt>
+            <dd class="mt-2 text-ink-muted">{value.body}</dd>
+          </div>
         ))
       }
-    </ul>
-  </Section>
-
-  <Section>
-    <div class="rounded-card border border-border bg-white p-8 text-center sm:p-12">
-      <h2 class="text-h2">Get involved</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-body-lg text-ink-muted">
-        Every camp needs student instructors, tested kits, and a school willing to
-        open a room.
-      </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <Button href="/get-involved">Get involved</Button>
-        <Button href="/programs/host" variant="secondary">Host a program</Button>
-      </div>
-    </div>
+    </dl>
   </Section>
 </BaseLayout>

@@ -1,11 +1,11 @@
 {
   "/": {
     "eyebrows": 0,
-    "boxes": 2
+    "boxes": 0
   },
   "/404.html": {
-    "eyebrows": 1,
-    "boxes": 6
+    "eyebrows": 0,
+    "boxes": 0
   },
   "/about.html": {
     "eyebrows": 0,
@@ -13,7 +13,7 @@
   },
   "/about/": {
     "eyebrows": 0,
-    "boxes": 3
+    "boxes": 0
   },
   "/about/leadership-alumni/": {
     "eyebrows": 6,
@@ -25,7 +25,7 @@
   },
   "/about/story-values/": {
     "eyebrows": 0,
-    "boxes": 1
+    "boxes": 0
   },
   "/accessibility/": {
     "eyebrows": 0,
@@ -45,7 +45,7 @@
   },
   "/contact/": {
     "eyebrows": 0,
-    "boxes": 8
+    "boxes": 0
   },
   "/curriculum.html": {
     "eyebrows": 0,
@@ -61,7 +61,7 @@
   },
   "/faq/": {
     "eyebrows": 0,
-    "boxes": 1
+    "boxes": 0
   },
   "/gallery.html": {
     "eyebrows": 0,
@@ -69,19 +69,19 @@
   },
   "/get-involved/": {
     "eyebrows": 0,
-    "boxes": 3
+    "boxes": 0
   },
   "/get-involved/officers/": {
-    "eyebrows": 1,
-    "boxes": 2
+    "eyebrows": 0,
+    "boxes": 0
   },
   "/get-involved/sponsor/": {
     "eyebrows": 0,
-    "boxes": 6
+    "boxes": 2
   },
   "/get-involved/volunteer/": {
     "eyebrows": 0,
-    "boxes": 1
+    "boxes": 0
   },
   "/home.html": {
     "eyebrows": 0,
@@ -93,14 +93,14 @@
   },
   "/impact/": {
     "eyebrows": 0,
-    "boxes": 1
+    "boxes": 0
   },
   "/impact/news/": {
     "eyebrows": 0,
     "boxes": 5
   },
   "/impact/stories/": {
-    "eyebrows": 1,
+    "eyebrows": 0,
     "boxes": 0
   },
   "/join.html": {
@@ -113,19 +113,19 @@
   },
   "/kit/": {
     "eyebrows": 0,
-    "boxes": 4
+    "boxes": 0
   },
   "/kit/evolution/": {
-    "eyebrows": 8,
-    "boxes": 1
+    "eyebrows": 0,
+    "boxes": 0
   },
   "/kit/how-it-works/": {
-    "eyebrows": 5,
-    "boxes": 2
+    "eyebrows": 0,
+    "boxes": 0
   },
   "/kit/tutorials/": {
-    "eyebrows": 1,
-    "boxes": 1
+    "eyebrows": 0,
+    "boxes": 0
   },
   "/leadership.html": {
     "eyebrows": 0,
@@ -161,7 +161,7 @@
   },
   "/programs/current/": {
     "eyebrows": 0,
-    "boxes": 3
+    "boxes": 1
   },
   "/programs/fall-camp-2021/": {
     "eyebrows": 1,
@@ -196,20 +196,20 @@
     "boxes": 0
   },
   "/resources/": {
-    "eyebrows": 1,
-    "boxes": 11
+    "eyebrows": 0,
+    "boxes": 0
   },
   "/resources/curriculum/": {
-    "eyebrows": 1,
-    "boxes": 1
+    "eyebrows": 0,
+    "boxes": 0
   },
   "/resources/troubleshooting/": {
-    "eyebrows": 1,
-    "boxes": 1
+    "eyebrows": 0,
+    "boxes": 0
   },
   "/resources/tutorials/": {
-    "eyebrows": 1,
-    "boxes": 1
+    "eyebrows": 0,
+    "boxes": 0
   },
   "/robot.html": {
     "eyebrows": 0,

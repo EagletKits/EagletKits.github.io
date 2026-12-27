@@ -13,26 +13,25 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
 ---
 
 <BaseLayout
-  title="Officer Roles"
-  description="Eaglets officer roles, their responsibilities, and current availability."
+  title="Officer roles"
+  description="Eaglets officer roles and which ones are open."
 >
   <PageHero
     title="Officer roles"
-    intro="Officers run Eaglets. They are responsible for the budget, the hardware, the curriculum, and making each camp happen."
+    intro="Officers manage the budget, hardware, curriculum and camps."
     breadcrumbs={[
       { label: 'Home', href: '/' },
-      { label: 'Get Involved', href: '/get-involved' },
+      { label: 'Get involved', href: '/get-involved' },
       { label: 'Officer roles' },
     ]}
     updated={formatDate(BUILD_DATE)}
   />
 
   <Section
-    eyebrow={open.length > 0 ? `${open.length} open` : 'Availability'}
-    title={open.length > 0 ? 'Roles open now' : 'No roles are open right now'}
+    title={open.length > 0 ? 'Roles open now' : 'All roles are filled'}
     intro={
       open.length > 0
-        ? 'Each role below is open. Read the time commitment carefully before you apply: these are real responsibilities, and other people depend on them.'
+        ? 'Check the time commitment before you apply.'
         : undefined
     }
   >
@@ -56,7 +55,7 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
 
                 <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
                   <div>
-                    <h3 class="label-technical">What you would own</h3>
+                    <h3 class="label-technical">What you would do</h3>
                     <ul class="mt-3 space-y-2">
                       {role.data.responsibilities.map((r) => (
                         <li class="flex items-start gap-3 text-[0.9375rem] leading-relaxed">
@@ -158,15 +157,12 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
           ))}
         </ul>
       ) : (
-        <div class="rounded-card border border-border bg-white px-6 py-14 text-center shadow-card">
-          <h2 class="text-h3">Nothing open at the moment</h2>
-          <p class="mx-auto mt-3 max-w-xl leading-relaxed text-ink-muted">
-            Officer roles turn over at the end of each school year. In the
-            meantime, volunteering is the usual route in. Most officers started
-            there.
+        <div>
+          <p class="max-w-2xl text-body-lg text-ink-muted">
+            Roles change at the end of each school year. Most officers start as volunteers.
           </p>
           <div class="mt-8">
-            <Button href="/get-involved/volunteer">Volunteer with Eaglets</Button>
+            <Button href="/get-involved/volunteer">Volunteer</Button>
           </div>
         </div>
       )
@@ -174,16 +170,16 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
   </Section>
 
   {/* --- How applications work -------------------------------------------- */}
-  <Section tone="soft" title={open.length > 0 ? 'How applying works' : 'When applications open'}>
+  <Section tone="soft" title={open.length > 0 ? 'How applying works' : 'How to apply'}>
     <div class="grid gap-8 md:grid-cols-2 lg:gap-16">
       <div>
         <ol class="space-y-5">
           {
             [
-              ['Apply', 'Fill in the application form for the role you want. It takes about fifteen minutes.'],
-              ['Conversation', 'Current officers talk with you about the role and what you would take on. '],
-              ['Decision', 'You hear back either way. If it is a no, we will tell you why.'],
-              ['Handover', 'The outgoing officer walks you through the role before you are on your own.'],
+              ['Apply', 'The application for your role takes about 15 minutes.'],
+              ['Interview', 'Current officers talk with you about the role.'],
+              ['Decision', 'We reply to everyone. If we turn you down, we explain why.'],
+              ['Training', 'The outgoing officer trains you.'],
             ].map(([title, body], i) => (
               <li class="flex gap-5">
                 <span class="label-technical shrink-0 pt-1 text-electric-ink">
@@ -199,16 +195,10 @@ const open = roles.filter((r) => r.data.openStatus === 'open' || r.data.openStat
         </ol>
       </div>
 
-      <div class="rounded-card border border-border bg-white p-7">
+      <div>
         <h3 class="text-h3">Before you apply</h3>
-        <p class="mt-3 leading-relaxed text-ink-muted">
-          Think carefully about the time. Every one of these roles has
-          weeks where it is quiet and weeks, usually right before a camp, where
-          it is not. The program works when officers can be relied on.
-        </p>
-        <p class="mt-4 leading-relaxed text-ink-muted">
-          You do not need to already know how to do the job. You do need to be
-          willing to learn it and to say so when you are stuck.
+        <p class="mt-3 text-ink-muted">
+          Some weeks are quiet, and the weeks before camp are busy. You can learn as you go. Ask for help when you need it.
         </p>
 
         {/*

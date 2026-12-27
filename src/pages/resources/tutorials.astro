@@ -16,11 +16,10 @@ const resources = visible(await getCollection('resources')).filter((r) =>
 
 <BaseLayout
   title="Tutorials"
-  description="Step-by-step guides for building, wiring, and programming the Eaglets robot kit."
+  description="Guides for building, wiring and programming the Eaglets robot."
 >
   <PageHero
     title="Tutorials"
-    intro="Setup, first programs, circuits, sensors, and challenges to try once the robot works. Each guide names the kit version it was written for."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'Resources', href: '/resources' },
@@ -39,15 +38,8 @@ const resources = visible(await getCollection('resources')).filter((r) =>
           ))}
         </ul>
       ) : (
-        <ResourceEmpty topic="Tutorial" />
+        <ResourceEmpty topic="Building, wiring and programming" />
       )
     }
-  </Section>
-
-  <Section tone="soft">
-    <div class="max-w-3xl">
-      <h2 class="text-h2">Why every guide has a tested date</h2>
-      <p class="mt-4 leading-relaxed text-ink-muted">An out-of-date tutorial can cost a student an hour before they realize the problem isn’t them. Nothing goes up here until someone has run it start to finish on a current kit.</p>
-    </div>
   </Section>
 </BaseLayout>

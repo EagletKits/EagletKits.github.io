@@ -10,7 +10,6 @@ headline: Students Soar with $99K Robotics Grant
 publishedOn: 2025-06-05
 url: https://www.allenisd.org/o/steam/article/2195006
 originalSummary: >-
-  Allen ISD's STEAM department reports on a robotics grant of roughly $99,000
-  supporting summer camp programming, and on the more than 200 robot kits
-  produced for it.
+  Allen ISD’s STEAM department reported a robotics grant of roughly $99,000
+  for summer camps and more than 200 robot kits produced for the program.
 ---

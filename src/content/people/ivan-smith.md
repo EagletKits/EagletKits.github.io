@@ -9,7 +9,7 @@ name: Ivan Smith
 role: Camp Program Officer
 group: leadership
 responsibility: >-
-  Writes and teaches camp curriculum alongside the other Camp Program Officer.
+  Writes and teaches the camp curriculum.
 nameApprovedForPublication: true
 order: 30
 
