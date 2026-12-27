@@ -51,11 +51,11 @@ registrationDeadline: 2026-01-30
 
 provided:
   - A robot kit for each student to keep
-  - A laptop to use during each session
   - All tools, parts, and printed materials
 
-bring:
-  - Nothing.
+# This page used to say Eaglets lent every camper a laptop and that families
+# brought nothing. On 27 December 2026 Jamal said Eaglets does not supply
+# laptops for winter camps, so both claims came out.
 
 accommodationsProcess: >-
   Families could email us before camp. Instructors worked with parents and
@@ -70,9 +70,6 @@ faqs:
   - q: Did students keep the robot?
     a: >-
       Yes. The $50 enrollment fee covered the kit and all supplies.
-  - q: Did students need their own laptop?
-    a: >-
-      No. Eaglets provided one for each student during the session.
   - q: Did students need coding experience?
     a: >-
       No.

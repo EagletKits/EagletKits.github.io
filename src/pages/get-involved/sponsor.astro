@@ -27,10 +27,11 @@ import { formatDate } from '../../lib/programs';
        the footer names that entity and its EIN, and the FAQ below still tells a
        sponsor to ask rather than making a tax claim on a webpage.
 
-  The per-kit unit costs behind the $7,000 subtotal have still not been
-  re-derived by a Treasurer. The budget below is therefore presented as the
-  organization's stated preliminary budget — which is what it is — rather than
-  as a costed quote.
+  The kit half of the budget no longer matches the packet, which had $7,000 for
+  50 kits with $3,000 of it for circuit boards. Jamal asked for a realistic
+  reprice on 27 December 2026. The working is in
+  EagletsPCB-V6.2/pricing/BUDGET-50-KITS.md, outside this repository. The board
+  line is an estimate until PCBWay quotes. Outreach is still the packet's.
 */
 
 /** Sponsorship Packet 2026-2027, "Sponsorship Levels". */
@@ -91,22 +92,25 @@ const BENEFITS = [
   },
 ] as const;
 
-/** "2026-2027 Preliminary Budget" from the same packet. */
+/** Whole dollars. The subtotals and the price per kit are added up from these. */
 const BUDGET = {
   kits: [
-    { label: 'Electronics, including sensors and motors', amount: '$3,000' },
-    { label: 'Printed circuit boards and assembly', amount: '$3,000' },
-    { label: 'Hardware, including wood and screws', amount: '$500' },
-    { label: 'Miscellaneous', amount: '$500' },
+    { label: 'Electronics, including sensors and motors', amount: 2600 },
+    { label: 'Printed circuit boards and assembly', amount: 500 },
+    { label: 'Hardware, including filament and screws', amount: 100 },
+    { label: 'Shipping and packaging', amount: 150 },
+    { label: 'Reserve for price changes', amount: 350 },
   ],
-  kitsSubtotal: '$7,000',
   kitsCount: 50,
   outreach: [
-    { label: 'Marketing materials', amount: '$1,000' },
-    { label: 'Apparel and printing', amount: '$1,000' },
+    { label: 'Marketing materials', amount: 1000 },
+    { label: 'Apparel and printing', amount: 1000 },
   ],
-  outreachSubtotal: '$2,000',
 } as const;
+
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const total = (lines: readonly { amount: number }[]) => lines.reduce((sum, l) => sum + l.amount, 0);
+const perKit = Math.round(total(BUDGET.kits) / BUDGET.kitsCount);
 
 const uses = [
   { title: 'More kits', body: 'We need one kit per student, so the number of kits limits enrollment.' },
@@ -268,13 +272,13 @@ const uses = [
             BUDGET.kits.map((line) => (
               <div class="flex items-baseline justify-between gap-4 border-b border-border pb-3">
                 <dt class="leading-relaxed text-ink-muted">{line.label}</dt>
-                <dd class="shrink-0 font-semibold tabular-nums">{line.amount}</dd>
+                <dd class="shrink-0 font-semibold tabular-nums">{usd(line.amount)}</dd>
               </div>
             ))
           }
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <dt class="font-display font-bold">Subtotal</dt>
-            <dd class="shrink-0 font-display font-bold tabular-nums">{BUDGET.kitsSubtotal}</dd>
+            <dd class="shrink-0 font-display font-bold tabular-nums">{usd(total(BUDGET.kits))}</dd>
           </div>
         </dl>
       </div>
@@ -286,24 +290,23 @@ const uses = [
             BUDGET.outreach.map((line) => (
               <div class="flex items-baseline justify-between gap-4 border-b border-border pb-3">
                 <dt class="leading-relaxed text-ink-muted">{line.label}</dt>
-                <dd class="shrink-0 font-semibold tabular-nums">{line.amount}</dd>
+                <dd class="shrink-0 font-semibold tabular-nums">{usd(line.amount)}</dd>
               </div>
             ))
           }
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <dt class="font-display font-bold">Subtotal</dt>
-            <dd class="shrink-0 font-display font-bold tabular-nums">{BUDGET.outreachSubtotal}</dd>
+            <dd class="shrink-0 font-display font-bold tabular-nums">{usd(total(BUDGET.outreach))}</dd>
           </div>
         </dl>
       </div>
     </div>
 
     <p class="mt-8 max-w-3xl text-[0.875rem] leading-relaxed text-ink-muted">
-      These are planning figures from our sponsorship packet. In August 2026 we
-      checked every major part against its supplier’s price. Parts cost about $89
-      per kit and a complete kit about $104. We budget <strong>$125 per student
-      kit</strong> to cover spares, freight and price changes. We still need quotes
-      for a few items. Ask us before committing to fund a specific item.
+      That’s about <strong>{usd(perKit)} per student kit</strong>, including spares.
+      Part prices are from October and December 2026. The wood is donated. We still
+      need a quote for the circuit boards. Ask us before committing to fund a
+      specific item.
     </p>
   </Section>
 

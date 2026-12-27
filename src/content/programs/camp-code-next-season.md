@@ -4,7 +4,7 @@ summary: >-
   Eaglets expects to run Camp Code again across Texas. Dates and locations are
   not set yet.
 publishState: published
-updated: 2026-08-07
+updated: 2026-12-27
 owner: President
 
 status: coming-soon
@@ -42,8 +42,8 @@ eligibility: >-
 interestListUrl: https://forms.gle/CwykcrzvHyfnqwuY9
 
 cost: >-
-  Free at partner sites outside Allen. Allen sessions have cost $50, which covers
-  the robot kit and all supplies. Fee waivers are available.
+  Free at partner sites outside Allen. Our last Allen camp cost $50, including the
+  robot kit and all supplies. We haven’t set the next price. Fee waivers are available.
 
 provided:
   - A robot kit for each student to keep
