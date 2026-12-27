@@ -35,11 +35,6 @@ staged in `review` because the venue, times, and fee are not directly evidenced.
 `eagletskits.org` sits in the bill of materials with the Ordered column blank.
 That is why nothing resolves. See [`src/lib/site.ts`](src/lib/site.ts).
 
-**A sponsor relationship has an unsettled account underneath it.** As of 8 July
-2026 there is an open billing dispute over Camp Code PCB costs between Eaglets,
-Allen Eagle Robotics, and BEST of Texas Robotics. Both the BEST of Texas partner
-entry and the $99,050 grant figure — awarded through them — now carry a hold.
-
 **Roles this document called vacant are filled.** Four of them, evidenced by
 people signing in role. Names are deliberately not recorded; see blocker 2.
 

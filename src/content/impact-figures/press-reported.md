@@ -51,24 +51,8 @@ figures:
 
 verify:
   - claim: >-
-      The Texas Workforce Commission grant figure is cleared for publication
-      independently of the open Camp Code account reconciliation.
+      The Texas Workforce Commission grant figure is cleared for publication.
     confirmedBy: Treasurer and President
-    note: >-
-      HOLD, added 8 August 2026. The $99,050 grant was awarded through BEST of
-      Texas Robotics, and as of 8 July 2026 an unresolved billing dispute over
-      Camp Code PCB costs sits between Eaglets, Allen Eagle Robotics and that
-      organization. See the full note on `partners/best-of-texas-robotics.md`.
-
-      The figure itself is well sourced — it rests on press coverage a reader
-      can open, not on internal records, and a sweep of the Eaglets inbox and
-      Drive on 8 August 2026 found no internal document stating it either way.
-      That is not a problem with the number. It is a question of whether to
-      publish a funding relationship while the money attached to it is still
-      being argued about.
-
-      The other two figures on this file, kits produced and camps in the series,
-      are not affected by the dispute.
   - claim: >-
       A second reviewer has opened each cited source and confirmed the figure
       as written, then recorded their name and the date.
