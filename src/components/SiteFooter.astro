@@ -10,7 +10,9 @@ import {
   CONTACTS,
   BUILD_DATE,
 } from '../lib/site';
+import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
+import bestLogo from '../assets/brand/best-robotics-logo-white.png';
 
 // The host page doesn't need to invite you to itself.
 const invite = !Astro.url.pathname.includes('/programs/host');
@@ -77,6 +79,17 @@ const socials = SOCIAL.filter((s) => s.verified);
             </ul>
           )
         }
+
+        {/*
+          Asked for by Jamal, 27 December 2026. The logo is the white one from
+          bestrobotics.org's own footer. "We work with" says nothing about who
+          holds the tax exemption; LEGAL_STATEMENT below covers that.
+        */}
+        <p class="mt-8 text-[0.875rem] text-sky">We work with</p>
+        <a href="https://bestrobotics.org/" class="mt-2 inline-flex min-h-11 items-center" {...externalLinkAttrs}>
+          <Image src={bestLogo} alt="BEST Robotics" width={190} densities={[1, 1.99]} class="h-auto w-[190px]" />
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
       </div>
 
       <nav aria-label="Footer" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
