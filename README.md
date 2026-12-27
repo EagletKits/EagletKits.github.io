@@ -23,7 +23,9 @@ npm run verify    # run this before you push
 | `npm run dev` | Dev server with hot reload. |
 | `npm run build` | Static build to `dist/`. Enforces every content gate. |
 | `npm run preview` | Serve the built site. |
-| `npm run verify` | Contrast → types → build → audit. The full gate. |
+| `npm run verify` | Tests → contrast → types → build → audit. The full gate. |
+| `npm test` | The robot's motion, label and game maths. |
+| `npm run check:kit` | The 3D robot sections in a real browser. Needs `preview` running. |
 | `npm run check:contrast` | Every colour pairing against WCAG 2.2 AA. |
 | `npm run audit` | Built HTML: broken links, missing alt text, unsafe new-tab links, canonicals. |
 | `npm run check:layout` | Real browser at 360/768/1440px, checking for horizontal overflow. Needs `preview` running. |
@@ -42,8 +44,12 @@ src/
   pages/            Routes.
   lib/              Site config, path helpers, media registry, program logic.
   styles/global.css Design tokens. Colour and type live here.
+  styles/kit.css    The robot sections only.
+  kit3d/            The 3D robots. page.js runs the controls, stage.js draws.
   assets/media/     Photography from the media pack.
+  assets/kit3d/     Pictures shown before the 3D loads.
 scripts/            Verification scripts.
+tests/              Maths tests for kit3d.
 ```
 
 ## The one thing to understand

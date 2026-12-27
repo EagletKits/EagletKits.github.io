@@ -1,8 +1,4 @@
 ---
-// Self-hosted from the build (font-src 'self'): no third-party font CDN, as the privacy page promises.
-import '@fontsource-variable/inter/wght.css';
-// Headings: Recursive with its Casual axis, latin subset ~109 KB.
-import '@fontsource-variable/recursive/casl.css';
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -86,6 +82,10 @@ const socialImageUrl = absoluteUrl(socialImage, Astro.site);
       build by scripts/apply-csp.mjs with the sha256 of whatever actually
       shipped. Do not hardcode a hash here — see that file for why.
 
+      `'self'` was added to script-src in December 2026 for the 3D robot: its
+      code is a separate file, fetched from this site only when a visitor
+      touches the model. Scripts from anywhere else are still refused.
+
       `object-src 'none'` kills Flash/Java-era plugin vectors. `base-uri 'none'`
       stops an injected <base> tag silently repointing every relative URL on the
       page. `form-action 'none'` means an injected form has nowhere to post to;
@@ -96,7 +96,7 @@ const socialImageUrl = absoluteUrl(socialImage, Astro.site);
     */}
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src {{INLINE_SCRIPT_HASHES}}; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+      content="default-src 'none'; script-src 'self' {{INLINE_SCRIPT_HASHES}}; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     {/*
       Send the full URL to our own pages, origin only to third parties, and
@@ -153,7 +153,7 @@ const socialImageUrl = absoluteUrl(socialImage, Astro.site);
       shape of bug. Prefixed manually so the emitted path is exact.
     */}
     <link rel="manifest" href={`${import.meta.env.BASE_URL}site.webmanifest`} />
-    <meta name="theme-color" content="#0B1633" />
+    <meta name="theme-color" content="#0058BD" />
     <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
 
     <link rel="sitemap" href={href('/sitemap-index.xml')} />
@@ -167,6 +167,7 @@ const socialImageUrl = absoluteUrl(socialImage, Astro.site);
         />
       )
     }
+    <slot name="head" />
   </head>
 
   <body class="min-h-screen flex flex-col bg-surface text-ink antialiased">

@@ -7,7 +7,6 @@ interface Props {
   eyebrow?: string;
   title: string;
   intro?: string;
-  tone?: 'default' | 'soft' | 'inverse';
   primary?: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href: string; external?: boolean };
   /** Breadcrumb trail. The last item is the current page and is not a link. */
@@ -20,18 +19,11 @@ const {
   eyebrow,
   title,
   intro,
-  tone = 'default',
   primary,
   secondary,
   breadcrumbs = [],
   updated,
 } = Astro.props;
-
-const tones = {
-  default: 'bg-surface text-ink border-b border-border',
-  soft: 'bg-sky text-ink',
-  inverse: 'bg-midnight text-white',
-} as const;
 
 /*
   Section 21.2: BreadcrumbList on deeper pages.
@@ -57,9 +49,6 @@ const breadcrumbSchema =
       }
     : null;
 
-const introTone = tone === 'inverse' ? 'text-sky/85' : 'text-ink-muted';
-const eyebrowTone = tone === 'inverse' ? '!text-spark' : 'text-electric-ink';
-const crumbTone = tone === 'inverse' ? 'text-sky/70' : 'text-ink-muted';
 ---
 
 {
@@ -68,18 +57,18 @@ const crumbTone = tone === 'inverse' ? 'text-sky/70' : 'text-ink-muted';
   )
 }
 
-<section class:list={[tones[tone], 'py-16 sm:py-20']}>
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<section class="on-blue bg-bracket pt-8 pb-14 text-white sm:pt-10 sm:pb-20">
+  <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-14">
     {
       breadcrumbs.length > 0 && (
         <nav aria-label="Breadcrumb" class="mb-8">
-          <ol class:list={['flex flex-wrap items-center gap-2 text-[0.875rem]', crumbTone]}>
+          <ol class="flex flex-wrap items-center gap-2 text-[0.875rem] text-sky/90">
             {breadcrumbs.map((crumb, i) => (
               <li class="flex items-center gap-2">
                 {crumb.href ? (
                   <a
                     href={href(crumb.href)}
-                    class="underline decoration-1 underline-offset-4 hover:text-electric-ink"
+                    class="underline decoration-1 underline-offset-4 hover:decoration-spark hover:decoration-2"
                   >
                     {crumb.label}
                   </a>
@@ -96,10 +85,10 @@ const crumbTone = tone === 'inverse' ? 'text-sky/70' : 'text-ink-muted';
       )
     }
 
-    <div class="max-w-3xl">
-      {eyebrow && <p class:list={['label-technical', eyebrowTone]}>{eyebrow}</p>}
+    <div class="max-w-4xl">
+      {eyebrow && <p class="label-technical !text-white">{eyebrow}</p>}
       <h1 class:list={[eyebrow && 'mt-3', 'text-h1']}>{title}</h1>
-      {intro && <p class:list={['mt-5 text-body-lg', introTone]}>{intro}</p>}
+      {intro && <p class="mt-5 max-w-2xl text-body-lg text-sky">{intro}</p>}
 
       {
         (primary || secondary) && (
@@ -108,7 +97,7 @@ const crumbTone = tone === 'inverse' ? 'text-sky/70' : 'text-ink-muted';
               <Button
                 href={primary.href}
                 size="lg"
-                variant={tone === 'inverse' ? 'inverse' : 'primary'}
+                variant="primary"
                 external={primary.external}
               >
                 {primary.label}
@@ -118,7 +107,7 @@ const crumbTone = tone === 'inverse' ? 'text-sky/70' : 'text-ink-muted';
               <Button
                 href={secondary.href}
                 size="lg"
-                variant="secondary"
+                variant="inverse"
                 external={secondary.external}
               >
                 {secondary.label}
@@ -130,7 +119,7 @@ const crumbTone = tone === 'inverse' ? 'text-sky/70' : 'text-ink-muted';
 
       {
         updated && (
-          <p class:list={['mt-8 text-[0.875rem]', crumbTone]}>
+          <p class="mt-8 text-[0.875rem] text-sky/90">
             Last updated {updated}
           </p>
         )

@@ -49,27 +49,27 @@ const alumni = people.filter((p) => p.data.group === 'alumni');
   general rule, since it will come up again at the next handover.
 */
 const structure = [
-  { role: 'President', body: 'Leads the organization, owns partnerships and program planning.' },
-  { role: 'Director of Business Affairs', body: 'Sponsors, partners, email, and social media.' },
-  { role: 'Technical Director', body: 'Owns the technical roadmap, standards, and camp readiness.' },
-  { role: 'Camp Program Officer', body: 'Writes the curriculum and teaches it. Two officers share the role.' },
-  { role: 'Software and Controls Officer', body: 'Firmware, libraries, releases, and how the robot behaves.' },
-  { role: 'Hardware and Electronics Officer', body: 'CAD, schematics, PCB, wiring standards, parts, and tools.' },
-  { role: 'Media Officer', body: 'Graphics, photography, social media, and this website.' },
-  { role: 'Treasurer', body: 'Budget, purchasing, and financial records.' },
-  { role: 'Volunteer Coordinator', body: 'Recruits, trains, schedules volunteers, and takes attendance.' },
-  { role: 'Technician', body: 'Builds and tests kits. Three levels, and where most members start.' },
+  { role: 'President', body: 'Leads Eaglets and plans programs and partnerships.' },
+  { role: 'Director of Business Affairs', body: 'Works with sponsors and partners and manages email and social media.' },
+  { role: 'Technical Director', body: 'Plans technical work, sets standards and gets kits ready for camp.' },
+  { role: 'Camp Program Officer', body: 'Writes and teaches the curriculum. Two officers share this role.' },
+  { role: 'Software and Controls Officer', body: 'Writes the robot’s firmware and libraries.' },
+  { role: 'Hardware and Electronics Officer', body: 'Handles CAD, circuit boards, wiring, parts and tools.' },
+  { role: 'Media Officer', body: 'Creates graphics, takes photos and manages social media and this website.' },
+  { role: 'Treasurer', body: 'Manages the budget, purchases and records.' },
+  { role: 'Volunteer Coordinator', body: 'Recruits, trains and schedules volunteers.' },
+  { role: 'Technician', body: 'Builds and tests kits. Most members start here.' },
 ];
 
 ---
 
 <BaseLayout
-  title="Leadership and Alumni"
-  description="How Eaglets is organized, who leads it, and where former members have gone."
+  title="Leadership and alumni"
+  description="Eaglets officers, roles and alumni."
 >
   <PageHero
     title="Who runs Eaglets"
-    intro="Eaglets is run by high school students. The officer team changes each year, and this page lists the officers who have confirmed their details."
+    intro="High school students run Eaglets. New officers take over each year."
     breadcrumbs={[
       { label: 'Home', href: '/' },
       { label: 'About', href: '/about' },
@@ -116,8 +116,8 @@ const structure = [
   {/* --- Role structure --------------------------------------------------- */}
   <Section
     tone="soft"
-    title="How the organization is set up"
-    intro="Nine officer roles and a technician pathway. All of them are filled. Names are added as each officer confirms their details for the school year."
+    title="Roles"
+    intro="All officer roles are filled. We add names as each officer confirms their details."
   >
     <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {
@@ -131,7 +131,7 @@ const structure = [
     </ul>
 
     <div class="mt-10 flex flex-wrap gap-3">
-      <Button href="/get-involved/officers">View role availability</Button>
+      <Button href="/get-involved/officers">Officer roles</Button>
       <Button href={`mailto:${CONTACTS.general}`} variant="secondary" external>
         Contact the team
       </Button>
@@ -139,7 +139,7 @@ const structure = [
   </Section>
 
   {/* --- Alumni ----------------------------------------------------------- */}
-  <Section title="Where members go next">
+  <Section title="Alumni">
     {
       alumni.length > 0 ? (
         <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -160,25 +160,17 @@ const structure = [
       ) : (
         <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <p class="text-body-lg leading-relaxed text-ink-muted">
-            Eaglets was founded by five students in their junior year of high
-            school. Of those five, one went on to study electrical engineering
-            and now volunteers as a peer instructor in a university makerspace;
-            another served as president for two years and has since spent over a
-            year teaching introductory computer science as a university teaching
-            assistant.
+          <p class="text-body-lg text-ink-muted">
+            One of the five founders studied electrical engineering and now
+            volunteers as a peer instructor in a university makerspace. Another
+            was president for two years and has spent over a year as a teaching
+            assistant for introductory computer science.
           </p>
-          <p class="mt-5 leading-relaxed text-ink-muted">
-            Their stories are written and will appear here once each of them has approved the wording.
-          </p>
-          <div class="mt-8">
-            <Button href="/impact/stories" variant="secondary">Alumni stories</Button>
-          </div>
         </div>
           <Figure
             asset="heroStudentMentorGuidance"
             ratio="portrait"
-            caption="A student instructor working alongside a camper. The role most alumni held first."
+            caption="A student instructor helping a camper."
             sizes="(min-width: 1024px) 35vw, 100vw"
           />
         </div>

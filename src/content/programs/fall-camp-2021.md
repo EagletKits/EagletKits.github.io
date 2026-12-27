@@ -1,8 +1,7 @@
 ---
 title: Fall Robotics Camp 2021
 summary: >-
-  Eaglets' first in-person camp, introducing 4th through 6th graders to robotics
-  with custom 3D-printed Arduino kits.
+  The first in-person Eaglets camp, for grades 4 through 6.
 publishState: published
 updated: 2026-08-07
 owner: President
@@ -22,10 +21,4 @@ sessions:
 # Kept in frontmatter: Markdown passes HTML comments through to the built page.
 ---
 
-After a summer of teaching over video, the team ran its first in-person camp.
-Students received a kit, learned its components, and programmed the robot to
-drive.
-
-The difference was immediate: problems that took twenty minutes to diagnose over
-a webcam took thirty seconds in a room. Nearly every Eaglets program since has
-been in-person.
+Students received a 3D-printed Arduino kit, learned what each part did and programmed the robot to drive. Nearly every Eaglets program since has been in person.

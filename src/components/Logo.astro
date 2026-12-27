@@ -21,9 +21,9 @@ const { class: className = 'h-9', inverse = false, markOnly = false }: Props =
   It is used unmodified — no recolouring, no redrawing, no tracing.
 
   DARK BACKGROUNDS
-  The mark is drawn with a black outline and a white body, so on the midnight
-  footer the outline disappears into the background. Rather than alter the
-  artwork, the inverse treatment sets it on a light rounded chip. That is a
+  The mark is drawn with a black outline and a white body, so on the blue
+  header and footer the outline disappears into the background. Rather than alter the
+  artwork, the inverse treatment sets it on a light round chip. That is a
   standard, reversible treatment and keeps the logo official.
 
   LOCKUP
@@ -43,7 +43,7 @@ const { class: className = 'h-9', inverse = false, markOnly = false }: Props =
   <span
     class:list={[
       'inline-flex aspect-square h-full shrink-0 items-center justify-center',
-      inverse && 'rounded-lg bg-warm-white p-[0.15em]',
+      inverse && 'rounded-full bg-warm-white p-0.5',
     ]}
   >
     {/*
@@ -67,7 +67,7 @@ const { class: className = 'h-9', inverse = false, markOnly = false }: Props =
     !markOnly && (
       <span
         class:list={[
-          'font-display text-[1.35em] leading-none font-bold tracking-[-0.025em]',
+          'font-display text-[1.6em] leading-none font-extrabold tracking-[-0.035em]',
           inverse ? 'text-white' : 'text-midnight',
         ]}
       >

@@ -9,8 +9,7 @@ name: Emily Ahn
 role: Director of Business Affairs
 group: leadership
 responsibility: >-
-  Owns sponsors, partners, and outreach communication, and works with the Media
-  Officer on how Eaglets presents itself.
+  Works with sponsors and partners and handles outreach.
 nameApprovedForPublication: true
 order: 20
 

@@ -10,11 +10,10 @@ headline: Diboll ISD students learn about STEM opportunities, work with robots
 publishedOn: 2025-08-01
 url: https://www.ktre.com/2025/08/01/diboll-isd-students-learn-about-stem-opportunities-work-with-robots/
 originalSummary: >-
-  East Texas station KTRE visits a Diboll ISD camp where more than 20 students
-  build and program robots they keep afterward. The report names the Texas
-  Workforce Commission grant behind the statewide expansion and quotes BEST
-  Robotics' executive director saying the Allen students write the curriculum
-  and do the teaching themselves.
+  East Texas station KTRE visited a Diboll ISD camp where more than 20 students
+  built, programmed and kept their robots. KTRE identified the Texas Workforce
+  Commission grant that funded the statewide expansion and quoted BEST Robotics’
+  executive director on how Allen students write the curriculum and teach the camps.
 ---
 
 Read this one first if you want a single outside account of what Camp Code is.

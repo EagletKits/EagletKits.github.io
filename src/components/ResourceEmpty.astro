@@ -15,17 +15,12 @@ const { topic } = Astro.props;
   being empty rather than filled with links to old camp material — which is the
   exact problem Section 14.1 says this section exists to fix.
 */}
-<div class="rounded-card border border-border bg-white px-6 py-14 text-center shadow-card sm:px-12">
-  <p class="label-technical">Being written</p>
-  <h3 class="mt-3 text-h3">{topic} guides are on the way</h3>
-  <p class="mx-auto mt-3 max-w-xl leading-relaxed text-ink-muted">
-    Eaglets is rebuilding its learning library. Each guide is tested on a current kit and checked before it goes up, so this section will fill in over time.
+<div>
+  <h2 class="text-h2">{topic} guides are coming</h2>
+  <p class="mt-4 max-w-2xl text-body-lg text-ink-muted">
+    We test each guide on a current kit before publishing it. You can ask for one now.
   </p>
-  <p class="mx-auto mt-3 max-w-xl text-[0.9375rem] text-ink-muted">
-    Need something in the meantime? Ask us and we’ll send you the right material.
-  </p>
-  <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-    <Button href="/contact">Ask for a resource</Button>
-    <Button href="/kit" variant="secondary">Explore the kit</Button>
+  <div class="mt-8">
+    <Button href="/contact">Ask for a guide</Button>
   </div>
 </div>

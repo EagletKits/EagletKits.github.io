@@ -125,7 +125,6 @@ export default defineConfig({
     build: {
       // Never inline font files. Vite turns any asset under 4 KB into a data:
       // URL, and the CSP (font-src 'self') blocks fonts loaded that way.
-      // Recursive's small subsets (cyrillic-ext is ~3 KB) hit this.
       assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
     },
   },

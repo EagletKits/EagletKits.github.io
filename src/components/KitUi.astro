@@ -1,0 +1,26 @@
+---
+import '../styles/kit.css';
+
+/*
+  Wraps the robot sections. Any mix of KitHero, KitLibrary, BoardLesson and
+  RedLight works; page.js only wires up the ones it finds.
+*/
+interface Props {
+  /** Repeat the "don't wire from this" line under the last section. */
+  warn?: boolean;
+}
+const { warn = false } = Astro.props;
+---
+
+<div class="kit-ui">
+  <slot />
+  {
+    warn && (
+      <p class="wide warn">These simplified 3D models use photos and design files. Don’t use them to wire a robot.</p>
+    )
+  }
+</div>
+
+<script>
+  import '../kit3d/page.js';
+</script>

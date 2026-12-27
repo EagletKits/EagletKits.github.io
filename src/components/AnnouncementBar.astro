@@ -29,8 +29,8 @@ const isExternal = announcement?.data.linkHref
 
 {
   announcement && (
-    <div class="bg-midnight text-white">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center text-[0.875rem] sm:px-6 lg:px-8">
+    <div class="on-blue bg-bracket-deep text-white">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-5 py-2.5 text-center text-[0.875rem] sm:px-6 lg:px-14">
         <p class="text-sky">{announcement.data.message}</p>
         {announcement.data.linkHref && announcement.data.linkLabel && (
           <a
@@ -39,7 +39,7 @@ const isExternal = announcement?.data.linkHref
                 ? announcement.data.linkHref
                 : href(announcement.data.linkHref)
             }
-            class="inline-flex min-h-11 items-center font-semibold text-spark underline decoration-2 underline-offset-4 hover:text-white"
+            class="inline-flex min-h-11 items-center font-semibold text-white underline decoration-spark decoration-2 underline-offset-4 hover:text-white"
             {...(isExternal ? externalLinkAttrs : {})}
           >
             {announcement.data.linkLabel}

@@ -6,7 +6,6 @@ import Button from '../../components/Button.astro';
 import Figure from '../../components/Figure.astro';
 import { CONTACTS, BUILD_DATE, MAILING_ADDRESS } from '../../lib/site';
 import { formatDate } from '../../lib/programs';
-import { href } from '../../lib/paths';
 
 /*
   Section 12.4: fund a specific piece of access, not a vague promise.
@@ -52,42 +51,42 @@ const TIERS = [
 const BENEFITS = [
   {
     label: 'Website',
-    detail: 'Featured on this site, where families, educators, and community members find us.',
+    detail: 'Your name or logo on this site.',
     tiers: [true, true, true, true],
   },
   {
     label: 'Camp flyer',
-    detail: 'On the promotional flyers distributed to schools, families, and the community.',
+    detail: 'On flyers for schools, families and the community.',
     tiers: [true, true, true, true],
   },
   {
     label: 'Camp T-shirt',
-    detail: 'On the shirt worn by staff and volunteers throughout camp, and in media appearances.',
+    detail: 'On the shirts staff and volunteers wear at camp and in the media.',
     tiers: [true, true, true, false],
   },
   {
     label: 'Robot kit',
-    detail: 'On the kit every camper builds and takes home.',
+    detail: 'On the kit each camper takes home.',
     tiers: [true, true, true, false],
   },
   {
     label: 'Presentations',
-    detail: 'Included in the teaching material used throughout camp.',
+    detail: 'In the teaching material used at camp.',
     tiers: [true, true, false, false],
   },
   {
     label: 'YouTube channel',
-    detail: 'Recognized on the channel carrying our instructional content.',
+    detail: 'On our channel of lesson videos.',
     tiers: [true, false, false, false],
   },
   {
     label: 'Instructional manuals',
-    detail: 'Featured in the digital manuals campers keep after the program.',
+    detail: 'In the digital manuals campers keep.',
     tiers: [true, false, false, false],
   },
   {
     label: 'Instagram post',
-    detail: 'A dedicated appreciation post to our online community.',
+    detail: 'A thank-you post.',
     tiers: [true, false, false, false],
   },
 ] as const;
@@ -95,9 +94,9 @@ const BENEFITS = [
 /** "2026-2027 Preliminary Budget" from the same packet. */
 const BUDGET = {
   kits: [
-    { label: 'Electronics: sensors, motors, and more', amount: '$3,000' },
-    { label: 'PCB and PCB assembly', amount: '$3,000' },
-    { label: 'Hardware: wood, screws, and more', amount: '$500' },
+    { label: 'Electronics, including sensors and motors', amount: '$3,000' },
+    { label: 'Printed circuit boards and assembly', amount: '$3,000' },
+    { label: 'Hardware, including wood and screws', amount: '$500' },
     { label: 'Miscellaneous', amount: '$500' },
   ],
   kitsSubtotal: '$7,000',
@@ -110,22 +109,10 @@ const BUDGET = {
 } as const;
 
 const uses = [
-  {
-    title: 'Kits in students’ hands',
-    body: 'Each student needs a kit to build. Funding kits is the most direct way to increase how many students a program can take.',
-  },
-  {
-    title: 'Programs at schools that could not otherwise host one',
-    body: 'Some sites can provide the room and the students but not the equipment budget. Sponsorship covers that gap.',
-  },
-  {
-    title: 'Replacement parts and spares',
-    body: 'Motors fail, wires break, and things get dropped. A program without spares stops.',
-  },
-  {
-    title: 'Curriculum and documentation work',
-    body: 'Writing, testing, and revising the material so another instructor can teach it.',
-  },
+  { title: 'More kits', body: 'We need one kit per student, so the number of kits limits enrollment.' },
+  { title: 'School camps', body: 'Some schools have the room and the students but can’t pay for equipment.' },
+  { title: 'Spare parts', body: 'Motors fail and wires break.' },
+  { title: 'Curriculum', body: 'We write and test lessons for other instructors to teach.' },
 ];
 ---
 
@@ -135,28 +122,25 @@ const uses = [
 >
   <PageHero
     title="Sponsor Eaglets"
-    intro="Sponsorship pays for robot kits, spare parts, and programs at schools that could not otherwise run one. We will tell you exactly what your support pays for."
+    intro="Your money pays for robot kits, spare parts and camps at schools that can’t afford them. Our instructors are unpaid student volunteers."
     breadcrumbs={[
       { label: 'Home', href: '/' },
-      { label: 'Get Involved', href: '/get-involved' },
+      { label: 'Get involved', href: '/get-involved' },
       { label: 'Sponsor' },
     ]}
     updated={formatDate(BUILD_DATE)}
     primary={{
-      label: 'Talk to us about sponsoring',
-      href: `mailto:${CONTACTS.sponsor}?subject=${encodeURIComponent('Sponsorship enquiry')}`,
+      label: 'Email us',
+      href: `mailto:${CONTACTS.sponsor}?subject=${encodeURIComponent('Sponsorship inquiry')}`,
       external: true,
     }}
   />
 
   {/* --- The need --------------------------------------------------------- */}
-  <Section title="What the money is for">
+  <Section title="What we need">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
       <div>
-        <p class="text-body-lg leading-relaxed text-ink-muted">
-          The number of students a program can take is set by how many working kits we have.
-        </p>
-        <ul class="mt-8 space-y-6">
+        <ul class="space-y-6">
           {
             uses.map((use) => (
               <li class="border-t-2 border-ink pt-5">
@@ -171,42 +155,11 @@ const uses = [
     </div>
   </Section>
 
-  {/* --- Why the model is efficient --------------------------------------- */}
-  <Section tone="soft" title="Why sponsorship goes further">
-    <div class="grid gap-8 md:grid-cols-3">
-      {
-        [
-          {
-            title: 'No paid instructors',
-            body: 'The teaching is done by students. Funding goes into hardware and materials rather than staffing.',
-          },
-          {
-            title: 'Kits get reused',
-            body: 'Kits are built to survive multiple programs, so a kit funded once teaches more than one cohort.',
-          },
-          {
-            title: 'The curriculum already exists',
-            body: 'Eaglets has run these programs before. Sponsorship extends a working program rather than starting a new one from scratch.',
-          },
-        ].map((item) => (
-          <div class="rounded-card border border-border bg-white p-7">
-            <h3 class="text-h3">{item.title}</h3>
-            <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">{item.body}</p>
-          </div>
-        ))
-      }
-    </div>
-  </Section>
-
   {/* --- Levels ----------------------------------------------------------- */}
-  <Section title="What recognition looks like at each level">
+  <Section title="Sponsor levels">
     <div class="max-w-3xl">
-      <p class="text-body-lg leading-relaxed text-ink-muted">
-        Recognition grows with the level of support. A logo on a robot kit is seen by a student every time they open the box.
-      </p>
-      <p class="mt-5 leading-relaxed text-ink-muted">
-        Nothing here is automatic. Every placement is agreed in writing, with a
-        start and end date, before it appears anywhere.
+      <p class="text-body-lg text-ink-muted">
+        We agree on each placement in writing, with start and end dates, before it goes up.
       </p>
     </div>
 
@@ -295,28 +248,21 @@ const uses = [
     </div>
 
     <p class="mt-6 max-w-3xl text-[0.875rem] leading-relaxed text-ink-muted">
-      Support at any level below $100, or in the form of materials rather than
-      funds, is welcome and arranged individually. In-kind
-      contributions of parts and tools have carried whole builds before.
+      We also welcome gifts under $100, parts and tools.
     </p>
   </Section>
 
   {/* --- Budget ----------------------------------------------------------- */}
-  <Section tone="soft" title="Where a season's funding goes">
+  <Section tone="soft" title="Budget">
     <div class="max-w-3xl">
       <p class="text-body-lg leading-relaxed text-ink-muted">
-        This is the preliminary budget for the 2026&ndash;2027 season, built
-        around a production run of {BUDGET.kitsCount} kits. Electronics and
-        printed circuit boards account for most of it, because they are the parts that make the kit a robot.
+        Our preliminary 2026&ndash;2027 budget covers {BUDGET.kitsCount} kits.
       </p>
     </div>
 
     <div class="mt-10 grid gap-6 md:grid-cols-2">
       <div class="rounded-card border border-border bg-white p-7">
         <h3 class="text-h3">Robot kits</h3>
-        <p class="mt-1 text-[0.875rem] text-ink-muted">
-          For {BUDGET.kitsCount} kits
-        </p>
         <dl class="mt-5 space-y-3 text-[0.9375rem]">
           {
             BUDGET.kits.map((line) => (
@@ -335,9 +281,6 @@ const uses = [
 
       <div class="rounded-card border border-border bg-white p-7">
         <h3 class="text-h3">Outreach</h3>
-        <p class="mt-1 text-[0.875rem] text-ink-muted">
-          Reaching the families who have not heard of us
-        </p>
         <dl class="mt-5 space-y-3 text-[0.9375rem]">
           {
             BUDGET.outreach.map((line) => (
@@ -356,78 +299,35 @@ const uses = [
     </div>
 
     <p class="mt-8 max-w-3xl text-[0.875rem] leading-relaxed text-ink-muted">
-      These are planning figures from our own sponsorship packet rather than a
-      costed quote. For the kit itself we can be more precise: every major
-      component was re-priced against its exact supplier listing in August 2026,
-      which puts the parts at about $89 per kit and a complete physical kit at
-      roughly $104. We budget <strong>$125 per student kit</strong>, the
-      difference being spare capacity and a reserve for freight and price
-      movement. A few items still need a vendor quote before we would call it
-      final. Ask us before committing to a specific line and we will show you
-      the working.
+      These are planning figures from our sponsorship packet. In August 2026 we
+      checked every major part against its supplier’s price. Parts cost about $89
+      per kit and a complete kit about $104. We budget <strong>$125 per student
+      kit</strong> to cover spares, freight and price changes. We still need quotes
+      for a few items. Ask us before committing to fund a specific item.
     </p>
   </Section>
 
   {/* --- Track record ----------------------------------------------------- */}
-  <Section title="Our track record">
+  <Section title="Camp Code 2025">
     <div class="max-w-3xl">
       <p class="text-body-lg leading-relaxed text-ink-muted">
-        During Camp Code 2025, Eaglets students helped bring hands-on robotics
-        instruction to participating Texas communities through a Texas Workforce
-        Commission-funded initiative with BEST of Texas Robotics. Allen ISD
-        reported a grant of roughly $99,000 and more than 200 kits produced;
-        KTRE, KSAT, and BEST of Texas Robotics covered individual camps.
-      </p>
-      <p class="mt-5 leading-relaxed text-ink-muted">
-        The impact page sets out what our records and outside reporting support, and what is still being checked.
+        Eaglets students taught camps in Texas communities with BEST of Texas
+        Robotics, which received the Texas Workforce Commission grant. Allen ISD reported a
+        grant of roughly $99,000 and more than 200 kits produced. KTRE, KSAT and
+        BEST of Texas Robotics covered individual camps.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <Button href="/impact">See the evidence</Button>
-        <Button href="/programs/camp-code-2025" variant="secondary">Camp Code 2025</Button>
+        <Button href="/impact">Our impact</Button>
+        <Button href="/programs/camp-code-2025" variant="secondary">About the camps</Button>
       </div>
     </div>
   </Section>
 
   {/* --- Recognition ------------------------------------------------------ */}
-  <Section tone="soft" title="How sponsors are acknowledged">
-    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+  <Section tone="soft" title="Giving">
+    <div class="max-w-3xl">
       <div>
-        <p class="leading-relaxed text-ink-muted">
-          Sponsor recognition is arranged directly, in writing, with a start and
-          end date. Every logo goes up with the sponsor's permission and comes
-          down when the term ends.
-        </p>
-        <ul class="mt-6 space-y-3 text-[0.9375rem]">
-          {
-            [
-              'Written benefit schedule, agreed before anything is published',
-              'A defined start and end date for every sponsorship',
-              'Logo placement matched to that schedule, with alternative text',
-              'No implied endorsement by any school district',
-            ].map((item) => (
-              <li class="flex items-start gap-3 leading-relaxed">
-                <svg
-                  class="mt-1 h-4 w-4 shrink-0 text-electric-ink"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.25"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m3 8.5 3.5 3.5L13 4.5" />
-                </svg>
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div class="rounded-card border border-border bg-white p-7">
-        <h3 class="text-h3">Before you ask</h3>
-        <dl class="mt-5 space-y-5 text-[0.9375rem]">
+        <dl class="space-y-6">
           <div>
             <dt class="font-semibold">Who receives the money?</dt>
             {/*
@@ -443,84 +343,37 @@ const uses = [
               circumstances and is not ours to assert.
             */}
             <dd class="mt-1 leading-relaxed text-ink-muted">
-              Never a student's personal account. Contributions to the Booster
-              Club are made payable to <strong>Allen Eagle Robotics</strong>, a
-              509(a)(2) organization, EIN 81-5184772. Some donors prefer to give
-              directly to the school club, in which case cheques are made
-              payable to <strong>Allen High School Eagle Robotics</strong>. We
-              will confirm which route suits you before you commit anything.
+              Donations never go to a student’s personal account. For the Booster Club,
+              make checks payable to <strong>Allen Eagle Robotics</strong>, a 509(a)(2)
+              organization, EIN 81-5184772. To give directly to the school club,
+              make checks payable to <strong>Allen High School Eagle
+              Robotics</strong>. We’ll confirm the payee before you give.
             </dd>
           </div>
           <div>
             <dt class="font-semibold">Is a donation tax deductible?</dt>
             <dd class="mt-1 leading-relaxed text-ink-muted">
               The Booster Club holds the exemption, so gifts made through it are
-              ordinarily deductible. Whether that applies to you depends on your
-              own circumstances, so please check with your accountant. Ask and we will send the documentation.
+              ordinarily deductible. Check with your accountant. We can send the
+              documentation.
             </dd>
           </div>
           <div>
-            <dt class="font-semibold">Where do we post a cheque?</dt>
+            <dt class="font-semibold">Where do we mail a check?</dt>
             <dd class="mt-1 leading-relaxed text-ink-muted">
               {MAILING_ADDRESS.organization}, {MAILING_ADDRESS.attention},{' '}
               {MAILING_ADDRESS.street}, {MAILING_ADDRESS.city},{' '}
-              {MAILING_ADDRESS.state} {MAILING_ADDRESS.postalCode}. Tell us it
-              is coming so we can watch for it and thank you properly.
+              {MAILING_ADDRESS.state} {MAILING_ADDRESS.postalCode}. Let us know
+              when you mail it so we can watch for it.
             </dd>
           </div>
           <div>
-            <dt class="font-semibold">Where does the money go?</dt>
-            <dd class="mt-1 leading-relaxed text-ink-muted">
-              Never to a student's personal account. We will walk you through
-              the arrangement before you commit anything.
-            </dd>
+            <dt class="font-semibold">Does sponsoring mean a school district endorses us?</dt>
+            <dd class="mt-1 leading-relaxed text-ink-muted">No.</dd>
           </div>
         </dl>
       </div>
     </div>
   </Section>
 
-  {/* --- Contact ---------------------------------------------------------- */}
-  <section class="bg-midnight">
-    <div class="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
-      <h2 class="mx-auto max-w-2xl text-h2 text-white">Start with a conversation</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-body-lg text-sky/85">
-        Tell us what you care about funding and roughly what scale you are
-        thinking about. We will come back with specifics: what it buys, how many
-        students it reaches, and how we would report on it.
-      </p>
-      {/*
-        `max-w-full` and `break-all` are load-bearing, not decoration.
-
-        This button's label is "Email " plus a full address, which is a single
-        unbreakable token. At 320px — the narrowest viewport the layout check
-        covers, and a real device width — the pill refused to wrap and forced
-        the whole page to 323px, so every section on it scrolled sideways.
-
-        Caught by CI on 9 August 2026, not locally: the local run only measured
-        390px. Horizontal overflow is invisible until the exact width that
-        triggers it, which is the argument for keeping all seven viewports in
-        the check rather than spot-checking one.
-      */}
-      <div class="mt-8">
-        <Button
-          href={`mailto:${CONTACTS.sponsor}?subject=${encodeURIComponent('Sponsorship enquiry')}`}
-          size="lg"
-          variant="inverse"
-          external
-          class="max-w-full break-all"
-        >
-          Email {CONTACTS.sponsor}
-        </Button>
-      </div>
-      <p class="mt-6 text-[0.875rem] text-sky/70">
-        Schools and organizations looking to host rather than fund:{' '}
-        <a
-          href={href('/programs/host')}
-          class="font-medium text-spark underline decoration-2 underline-offset-4 hover:text-white"
-          >plan a program</a
-        >.
-      </p>
-    </div>
-  </section>
 </BaseLayout>

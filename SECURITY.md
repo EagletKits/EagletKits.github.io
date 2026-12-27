@@ -201,7 +201,11 @@ on-site, move the site to a host that can set headers.
   and cloud credentials.
 - **No third-party code.** No analytics, tag managers, embeds, iframes, external
   fonts, or CDN scripts. Nothing loads from an origin the team does not control.
-- **No JavaScript bundles.** One small inline progressive enhancement.
+- **JavaScript.** One inline script for the menu, plus the robot sections on
+  Home, Kit evolution and How it works. Those load a small module from this
+  site, and three.js only after someone points at, taps or tabs to a robot.
+  `script-src` is `'self'` plus the hash of the inline script. Nothing loads
+  from another origin.
 - **All 102 new-tab links** carry `rel="noopener noreferrer"`.
 - **No inline event handlers**, no `eval`, no `innerHTML`, no `document.write`.
 - **No EXIF or GPS in shipped imagery.** The WebP files browsers actually

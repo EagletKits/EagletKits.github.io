@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { href } from '../lib/paths';
+import kit from '../assets/kit3d/kit.webp';
+import off from '../assets/kit3d/off.webp';
+import apart from '../assets/kit3d/apart.webp';
+
+/*
+  The V6.2 prototype. A picture shows first; the 3D code loads when a visitor
+  touches the robot or its controls (see src/kit3d/page.js).
+*/
+const parts = {
+  board: 'Circuit board',
+  sonar: 'Distance sensor',
+  colour: 'Color sensor',
+  line: 'Line sensors',
+  ear: 'Sound sensor',
+  tilt: 'Motion sensor',
+  lamps: 'Lights',
+  dial: 'Dial',
+  battery: 'Batteries',
+  motor: 'Motor',
+};
+const shot = { widths: [640, 960, 1440], sizes: '100vw', quality: 80 };
+---
+
+<section id="kit" class="hero" aria-label="Eaglets robot">
+  <h1>Build a robot you&nbsp;keep.</h1>
+  <div class="pitch">
+    <p>Robotics camps for grades 3 to 8, taught by high school students.</p>
+    <a class="btn" href={href('/programs')}>Find a camp</a>
+  </div>
+  <div class="stage" id="stage">
+    <Image class="poster" data-poster="kit" src={kit} {...shot} loading="lazy" alt="Birch robot with a hatchling engraved on its lid, pink corner posts and two black tyres with yellow hubs." hidden />
+    <Image class="poster" data-poster="off" src={off} {...shot} loading="eager" fetchpriority="high" alt="V6.2 with its lid lifted. Coloured cables connect the central green circuit board to the sensors, motors and battery." />
+    <Image class="poster" data-poster="apart" src={apart} {...shot} loading="lazy" alt="V6.2 taken apart, with sensors, motors, wheels and battery spread around the circuit board." hidden />
+    <canvas id="kit-view" tabindex="0" role="img" aria-label="V6.2 robot in 3D. Drag or use arrow keys to turn it. Press Home to reset."></canvas>
+    <svg class="leads" id="leads" aria-hidden="true"></svg>
+  </div>
+  <ul class="labels" id="labels" aria-label="Parts">
+    {Object.entries(parts).map(([id, name]) => <li><button type="button" data-part={id} aria-pressed="false">{name}</button></li>)}
+  </ul>
+  <div class="panel">
+    <p class="say" id="say" role="status">V6.2 is our latest prototype.</p>
+    <div class="lid">
+      <input type="range" id="lid" min="0" max="100" step="1" value="50" aria-label="Take the robot apart" aria-valuetext="Lid off" />
+      <div class="stops">
+        <button type="button" data-open="0" aria-pressed="false">Lid on</button>
+        <button type="button" data-open="0.5" aria-pressed="true">Lid off</button>
+        <button type="button" data-open="1" aria-pressed="false">Apart</button>
+      </div>
+    </div>
+    <button type="button" class="quiet" id="turn-back">Reset view</button>
+  </div>
+</section>

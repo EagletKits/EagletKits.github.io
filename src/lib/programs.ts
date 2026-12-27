@@ -42,8 +42,8 @@ export const STATUS_META: Record<ProgramStatus, StatusMeta> = {
     past: false,
   },
   'coming-soon': {
-    label: 'Coming Soon',
-    meaning: 'Confirmed, but registration is not open yet.',
+    label: 'Coming soon',
+    meaning: 'Registration is not open yet.',
     action: 'Join the interest list',
     actionField: 'interestListUrl',
     ink: 'var(--color-status-soon-ink)',
@@ -53,7 +53,7 @@ export const STATUS_META: Record<ProgramStatus, StatusMeta> = {
   },
   open: {
     label: 'Open',
-    meaning: 'Registration is accepting submissions.',
+    meaning: 'You can register now.',
     action: 'Register',
     actionField: 'registrationUrl',
     ink: 'var(--color-status-open-ink)',
@@ -63,7 +63,7 @@ export const STATUS_META: Record<ProgramStatus, StatusMeta> = {
   },
   waitlist: {
     label: 'Waitlist',
-    meaning: 'Capacity has been reached.',
+    meaning: 'The program is full.',
     action: 'Join the waitlist',
     actionField: 'interestListUrl',
     ink: 'var(--color-status-waitlist-ink)',
@@ -82,8 +82,8 @@ export const STATUS_META: Record<ProgramStatus, StatusMeta> = {
     past: false,
   },
   'in-progress': {
-    label: 'In Progress',
-    meaning: 'This program is underway. No new registration.',
+    label: 'In progress',
+    meaning: 'The program has started and registration is closed.',
     action: 'View details',
     actionField: 'detail',
     ink: 'var(--color-status-live-ink)',
@@ -227,11 +227,11 @@ export function tzAbbreviation(timeZone: string, on: Date): string {
   return parts.find((p) => p.type === 'timeZoneName')?.value ?? '';
 }
 
-/** "Grades 3-8" / "Grade 5". */
+/** "3–8" or "5". The label beside it already says Grades. */
 export function gradeRange(grades: { low: number; high: number }): string {
   return grades.low === grades.high
-    ? `Grade ${grades.low}`
-    : `Grades ${grades.low}–${grades.high}`;
+    ? `${grades.low}`
+    : `${grades.low}–${grades.high}`;
 }
 
 /** Plain date, for "Last updated" lines. */
