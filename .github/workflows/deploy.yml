@@ -36,6 +36,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Maths tests
+        run: npm test
+
       # Contrast first — it is the fastest check and the easiest to regress.
       - name: Verify colour contrast
         run: npm run check:contrast

@@ -28,8 +28,9 @@ const {
 
 // Anything pointing off-site is treated as external whether or not the caller
 // remembered to say so — Section 2.4 found 57 unsafe new-tab links.
+// A mailto link opens the mail app, so it never gets a new tab or the icon.
 const isExternal =
-  external ?? (href ? /^https?:\/\//.test(href) : false);
+  !href?.startsWith('mailto:') && (external ?? (href ? /^https?:\/\//.test(href) : false));
 
 const base =
   'inline-flex items-center justify-center gap-2 rounded-control font-semibold ' +
@@ -37,19 +38,17 @@ const base =
   'ease-[--ease-out-quart] disabled:cursor-not-allowed disabled:opacity-55';
 
 const variants = {
-  // electric-ink, not the raw brand blue: white-on-#2F80ED is only 3.87:1.
-  primary:
-    'bg-electric-ink text-white hover:bg-electric-ink-strong active:translate-y-px',
+  primary: 'clipped bg-motor text-tyre hover:bg-motor-light active:scale-[0.97]',
   secondary:
-    'bg-white text-ink ring-1 ring-inset ring-border-strong hover:bg-sky hover:text-electric-ink-strong',
+    'border-2 border-ink text-ink hover:border-electric-ink-strong hover:text-electric-ink-strong active:scale-[0.97]',
   ghost: 'text-electric-ink hover:bg-sky hover:text-electric-ink-strong',
-  inverse: 'bg-white text-midnight hover:bg-sky active:translate-y-px',
+  inverse: 'border-2 border-white text-white hover:border-spark active:scale-[0.97]',
 } as const;
 
 const sizes = {
-  sm: 'px-4 py-2 text-[0.875rem]',
-  md: 'px-5 py-2.5 text-[0.9375rem]',
-  lg: 'px-6 py-3 text-[1rem]',
+  sm: 'min-h-11 px-4 py-2 text-[0.9375rem]',
+  md: 'min-h-12 px-5 py-2.5 text-[1rem]',
+  lg: 'min-h-13 px-6 py-3 text-[1.125rem]',
 } as const;
 
 const classes = [

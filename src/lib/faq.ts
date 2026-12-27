@@ -29,8 +29,9 @@
  *    three carts, with a separate column listing the ones that do not work.
  *    That comfortably covers a camp cohort; the 2026 winter camp enrolled
  *    twenty-six students. The single refurbished laptop in the Bill of
- *    Materials is an addition for instructors, not the whole supply. No change
- *    needed to the answer below.
+ *    Materials is an addition for instructors, not the whole supply.
+ *    UPDATED 27 December 2026: Jamal says winter camps are the exception.
+ *    Eaglets does not supply laptops for those.
  *
  * 2. The free-versus-$50 split may be drawn along the wrong axis. The answers
  *    below split by LOCATION: free in partner communities, $50 at Allen. The
@@ -41,6 +42,8 @@
  *    location rule cannot account for. If the real rule is "grant-funded summer
  *    camps are free, winter camps at the STEAM Center charge", say that instead
  *    — it is simpler and it survives the next Allen summer camp.
+ *    UPDATED 27 December 2026: Jamal says $50 was the last camp's price and the
+ *    next one is not decided.
  */
 
 export interface FaqItem {
@@ -53,131 +56,74 @@ export interface FaqItem {
 export const GLOBAL_FAQ: FaqItem[] = [
   {
     topic: 'eligibility',
-    q: 'Who can participate?',
-    a:
-      'Eaglets programs are built for students in grades 3 through 8. Some ' +
-      'programs are open to anyone; others are limited to a particular school ' +
-      'or district because of how the host runs registration. Every program ' +
-      'page states its own grade range and any eligibility limit.',
+    q: 'Who can join?',
+    a: 'Students in grades 3 through 8 can join. Some programs are limited to one school or district. Check the program page for grades and restrictions.',
   },
   {
     topic: 'eligibility',
-    q: 'Does my student need robotics experience?',
-    a:
-      'No. Programs are designed for students who have never built or ' +
-      'programmed anything before, and campers start by assembling the robot ' +
-      'from parts. If a specific program does expect prior experience, its page ' +
-      'says so.',
+    q: 'Does my child need experience?',
+    a: 'No. Campers start by building a robot from parts. We list any experience requirements on the program page.',
   },
   {
     topic: 'logistics',
-    q: 'Is the camp one day or multiple days?',
-    a:
-      'It depends on the program. Each program page lists every session date ' +
-      'and says whether registration covers the whole series. In multi-session ' +
-      'camps each session builds on the last, so students should attend all of ' +
-      'them.',
+    q: 'How many days is camp?',
+    a: 'Camp length varies. Check the program page for all session dates and whether one registration covers them all. Plan to attend every session because each builds on the last.',
   },
   {
     topic: 'logistics',
-    q: 'Is a robot kit provided, and does my student keep it?',
-    a:
-      'We provide the kit, and the student keeps it, so the learning can carry ' +
-      'on at home after the camp. We publish a manual with more projects and ' +
-      'troubleshooting for that reason. Every kit and material is included; ' +
-      'families never have to buy anything.',
+    q: 'Can my child keep the robot you provide?',
+    a: 'Yes. Families don’t need to buy anything. We publish a manual with more projects and troubleshooting tips for home.',
   },
   {
     topic: 'logistics',
-    q: 'Does my student need a laptop?',
-    a:
-      'No. We provide a laptop for each student during the session, along with ' +
-      'all the tools, parts, and printed materials. Students don\'t need to ' +
-      'bring anything.',
+    q: 'Does my child need to bring a laptop?',
+    a: 'Only for winter camps. At other camps, we lend each student a laptop during the session. We always provide tools, parts and printed materials.',
   },
   {
     topic: 'cost',
     q: 'What does it cost?',
-    a:
-      'Camps hosted in partner communities are free for the students who ' +
-      'attend; that is what the grant funding is for. Our sessions at the Allen ' +
-      'ISD STEAM Center have carried a $50 enrolment fee, covering the robot ' +
-      'kit and every supply used. Each program page states its exact cost, ' +
-      'including when there is no fee.',
+    a: 'Grants make camps in partner communities free for students. Our last camp at the Allen ISD STEAM Center cost $50, including the robot kit and all supplies. We haven’t set the next price.',
   },
   {
     topic: 'cost',
-    q: 'What if $50 is difficult?',
-    a:
-      'Ask us and we will waive it. Fee waivers are available for families who ' +
-      'need them, and we don\'t ask for proof of need on a public form. Cost ' +
-      'should never be the reason a student misses out.',
+    q: 'What if we can’t pay the fee?',
+    a: 'We’ll waive the fee if you ask. We don’t ask for proof of need on a public form.',
   },
   {
     topic: 'support',
-    q: 'Can accommodations be requested?',
-    a:
-      'Yes, and the earlier the better. Write to us before you register and we ' +
-      'will plan for it. You never need to share a diagnosis or medical ' +
-      'records: tell us what support would help and we will arrange it, working ' +
-      'with you and with certified teachers where that helps. The curriculum is ' +
-      'hands-on, visual, and instructor-guided, which makes most accommodations ' +
-      'straightforward.',
+    q: 'Can I ask for an accommodation?',
+    a: 'Yes. Before you register, write to us as early as you can and tell us what support would help. You never need to share a diagnosis or medical records. We’ll plan the accommodation with you and involve certified teachers when helpful.',
   },
   {
     topic: 'support',
     q: 'Who supervises the program?',
-    a:
-      'Eaglets instructors are students. Adult supervision is provided by the ' +
-      'school or organization hosting the program, under their own safety and ' +
-      'emergency procedures. Each program page names the host and the adult ' +
-      'lead for that program.',
+    a: 'Eaglets instructors are students. The school or organization hosting the program provides adult supervision and follows its own safety and emergency procedures. Each program page names the host and the adult lead.',
   },
   {
     topic: 'about',
     q: 'Is this a competition team?',
-    a:
-      'No. Eaglets is an education program: students come to learn how a robot ' +
-      'works by building one, not to compete. It grew out of student robotics ' +
-      'and shares members with it, but an Eaglets camp is not a competition ' +
-      'team.',
+    a: 'No. Eaglets shares members with a student robotics team, but campers don’t compete.',
   },
   {
     topic: 'about',
     q: 'Who teaches the sessions?',
-    a:
-      'High school students. Eaglets members design the kit, write the ' +
-      'curriculum, and teach the programs, with adult oversight from the host ' +
-      'site. The national executive director of BEST Robotics told a television ' +
-      'reporter covering one of our camps that the camps are created by the ' +
-      'Allen students, who do all of the curriculum and all of the teaching. ' +
-      'Learning from someone only a few years older helps campers picture ' +
-      'themselves doing the same work.',
+    a: 'High school students teach the sessions, design the kit and write the curriculum. The host site provides adult oversight.',
   },
   {
     topic: 'about',
-    q: 'What will my student learn?',
-    a:
-      'Campers start with the basics before any code: what electricity is, why ' +
-      'a circuit has to be closed, what a resistor does, and how a breadboard ' +
-      'connects parts. Programming comes once the robot is built. By the end, ' +
-      'students program it to drive a set distance, draw with a marker, and use ' +
-      'its distance sensor to decide when to turn in a maze.',
+    q: 'What will my child learn?',
+    a: 'Campers start with electricity, circuits, resistors and breadboards. They build the robot, then program it to drive a set distance, draw with a marker and use its distance sensor to turn in a maze.',
   },
   {
     topic: 'logistics',
     q: 'What happens after I register?',
-    a:
-      'You will get a confirmation from the program contact with location ' +
-      'details and anything to bring. Submitting a registration form does not ' +
-      'by itself guarantee a place, and if a program is at capacity we will tell ' +
-      'you and offer the waitlist.',
+    a: 'The program contact sends a confirmation with the location and anything to bring. Submitting the form doesn’t guarantee a spot. If the program is full, we’ll let you know and offer you a place on the waitlist.',
   },
 ];
 
 export const FAQ_TOPICS = [
-  { key: 'eligibility', label: 'Who it is for' },
-  { key: 'logistics', label: 'Dates, kit, and equipment' },
+  { key: 'eligibility', label: 'Eligibility' },
+  { key: 'logistics', label: 'Dates and equipment' },
   { key: 'cost', label: 'Cost' },
   { key: 'support', label: 'Support and supervision' },
   { key: 'about', label: 'About Eaglets' },

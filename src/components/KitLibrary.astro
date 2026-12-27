@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Figure from './Figure.astro';
+import { KITS } from '../lib/kits';
+
+const [first] = KITS;
+---
+
+<section id="library" class="library" aria-labelledby="library-title">
+  <div class="wide">
+    <h2 id="library-title">Older kits</h2>
+    <fieldset class="shelf">
+      <legend>Kit version</legend>
+      {
+        KITS.map(({ id, name, poster }, i) => (
+          <div>
+            <input type="radio" name="kit" id={`pick-${id}`} value={id} checked={i === 0} />
+            <label for={`pick-${id}`}>
+              <Image src={poster} widths={[240, 480]} sizes="(min-width: 40rem) 16vw, 30vw" quality={80} loading="lazy" alt="" />
+              <span><b>{name}</b></span>
+            </label>
+          </div>
+        ))
+      }
+    </fieldset>
+    <div class="browse">
+      <div class="case" id="case">
+        {
+          KITS.map(({ id, name, poster }, i) => (
+            <Image class="poster" data-kit={id} src={poster} widths={[480, 900]} sizes="(min-width: 60rem) 60vw, 100vw" quality={80} loading="lazy" alt={`${name}, shown as a picture.`} hidden={i > 0} />
+          ))
+        }
+        <canvas id="lib-view" tabindex="0" role="img" aria-label={`${first!.name} in 3D. Drag or use arrow keys to turn it. Press Home to reset.`}></canvas>
+        <svg class="leads" id="lib-leads" aria-hidden="true"></svg>
+        <ul class="labels" id="lib-labels" aria-hidden="true"></ul>
+        <div class="hold">
+          <button type="button" class="btn" id="take">Take it apart</button>
+          <button type="button" class="quiet" id="lib-back">Reset view</button>
+        </div>
+      </div>
+      <div class="kits" id="kits">
+        {
+          KITS.map(({ id, name, text, photo, parts }, i) => (
+            <article data-kit={id} hidden={i > 0}>
+              <h3>{name}</h3>
+              <p>{text}</p>
+              <ul class="names" aria-label="Parts">
+                {Object.entries(parts).map(([part, label]) => <li data-part={part}>{label}</li>)}
+              </ul>
+              <Figure asset={photo} ratio="natural" widths={[480, 900]} sizes="(min-width: 60rem) 28vw, 100vw" caption={`The real ${name}`} />
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

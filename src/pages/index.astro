@@ -1,514 +1,88 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
-import Button from '../components/Button.astro';
-import ProgramCard from '../components/ProgramCard.astro';
-import EmptyState from '../components/EmptyState.astro';
+import KitUi from '../components/KitUi.astro';
+import KitNoScript from '../components/KitNoScript.astro';
+import KitHero from '../components/KitHero.astro';
+import KitLibrary from '../components/KitLibrary.astro';
+import BoardLesson from '../components/BoardLesson.astro';
+import RedLight from '../components/RedLight.astro';
 import Figure from '../components/Figure.astro';
 import { href, externalLinkAttrs } from '../lib/paths';
-import type { MediaKey } from '../lib/media';
-import { acceptingPrograms } from '../lib/programs';
+import { acceptingPrograms, sessionRange } from '../lib/programs';
 import { visible } from '../lib/content';
-import { RELEASE, SOFTWARE_NAME } from '../lib/software';
 
-// Section 8.2: show no more than three program cards.
-const programs = acceptingPrograms(await getCollection('programs')).slice(0, 3);
+// Programs with a set date replace the "dates aren't set" line as soon as one publishes.
+const dated = acceptingPrograms(await getCollection('programs'))
+  .map((p) => ({ id: p.id, title: p.data.title, dates: sessionRange(p.data.sessions, p.data.timeZone) }))
+  .filter((p) => p.dates)
+  .slice(0, 3);
 
 const press = visible(await getCollection('press'))
   .sort((a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime())
   .slice(0, 3);
 
-// Only the version name and photo are used here. The dated narrative for each
-// version is still in review and renders on /kit/evolution once it publishes.
-const kitTimeline = (await getCollection('kitVersions'))
-  .filter((v) => v.data.mediaKey)
-  .sort((a, b) => a.data.order - b.data.order);
-
-const stories = visible(await getCollection('stories')).filter((s) => s.data.featured);
-const story = stories[0];
+const camp = [
+  { asset: 'kitAssemblyCloseUp', caption: 'Building the robot' },
+  { asset: 'programStudentsCoding', caption: 'Writing its code' },
+  { asset: 'impactRobotChallenge', caption: 'Testing it' },
+] as const;
 ---
 
 <BaseLayout
-  title="Eaglets | Student-Led Robotics Programs for Grades 3-8"
-  description="Eaglets brings student-built robot kits, coding, electronics, and hands-on engineering programs to students in grades 3 through 8."
+  title="Eaglets robotics camps for grades 3 to 8"
+  description="High school students design and teach robotics camps for grades 3 to 8. Campers build a robot to keep."
 >
-  {/* --- Section 2: Hero ------------------------------------------------- */}
-  <section class="relative overflow-hidden border-b border-border bg-surface">
-    {/*
-      Section 6.2's dashed "robot path" lines were removed in November 2026:
-      behind body copy they read as noise rather than an accent. The kit and
-      camp photography carries the page instead.
-    */}
-    <div
-      class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:py-28 lg:px-8"
-    >
-      <div>
-        <h1 class="text-display">Build a robot.<br />Learn how it thinks.</h1>
-        <p class="mt-6 max-w-xl text-body-lg text-ink-muted">
-          Eaglets is run by high school students who design robot kits, write the
-          curriculum, and teach the camps themselves. Students in grades 3
-          through 8 leave having built a working robot and understanding why it
-          works.
-        </p>
+  <KitNoScript slot="head" />
+  <KitUi warn>
+    <KitHero />
 
-        {/*
-          One action, one alternative. "Bring Eaglets to your school" already
-          sits in the header, so it is a quiet link here, not a second button.
-        */}
-        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Button href="/programs" size="lg">Explore programs</Button>
-          <a
-            href={href('/programs/host')}
-            class="inline-block py-2.5 font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
-          >
-            or host a camp at your school
-          </a>
-        </div>
-      </div>
-
-      {/*
-        The media pack's primary hero recommendation. It carries
-        `release-required`, so until an adult program owner confirms the media
-        release it renders as a placeholder describing the shot.
-      */}
-      <Figure
-        asset="heroMentorAndStudent"
-        ratio="hero"
-        priority
-        sizes="(min-width: 1024px) 50vw, 100vw"
-      />
-    </div>
-  </section>
-
-  {/* --- Section 3: The model in three steps ----------------------------- */}
-  <Section title="How a camp works">
-    <ol class="grid gap-6 md:grid-cols-3">
-      {
-        [
-          {
-            step: 'Build',
-            label: 'Assemble',
-            body: 'Put the robot together and learn what each part does: chassis, motors, sensor, and the wiring that connects them. Nothing is hidden inside a sealed case.',
-            asset: 'kitAssemblyCloseUp' as const,
-          },
-          {
-            step: 'Code',
-            label: 'Program',
-            body: 'Write the movement, read the sensor, decide what the robot does with what it reads. Every line has a consequence you can watch happen on the floor.',
-            asset: 'programStudentsCoding' as const,
-          },
-          {
-            step: 'Test',
-            label: 'Iterate',
-            body: 'Run the challenge, find where it breaks, change one thing, run it again. Most of the learning happens while debugging.',
-            asset: 'impactRobotChallenge' as const,
-          },
-        ].map((card, i) => (
-          <li class="flex flex-col">
-            <Figure
-              asset={card.asset}
-              ratio="wide"
-              class="mb-5 overflow-hidden rounded-card"
-              sizes="(min-width: 768px) 33vw, 100vw"
-            />
-            <h3 class="text-h3">
-              <span class="mr-2 text-electric-ink" aria-hidden="true">{i + 1}.</span>{card.step}
-            </h3>
-            <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">{card.body}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </Section>
-
-  {/* --- Section 4: Current programs ------------------------------------- */}
-  <Section tone="soft" title="Coming up">
-    {
-      programs.length > 0 ? (
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <ul class="contents">
-            {programs.map((program) => (
-              <li class="h-full">
-                <ProgramCard program={program} />
-              </li>
-            ))}
-          </ul>
-          {/*
-            With fewer than three programs open, the rest of the row holds the
-            next places a visitor is likely to go. Plain links on the page, not
-            more cards: a box is for a thing (a program), not for a signpost.
-          */}
-          {programs.length < 3 && (
-            <ul
-              class:list={[
-                'self-start divide-y divide-border border-y border-border md:col-span-1',
-                programs.length === 1 && 'lg:col-span-2',
-              ]}
-            >
-              {[
-                {
-                  label: 'Past programs',
-                  body: 'Where we have run camps and what students built.',
-                  href: '/programs',
-                },
-                {
-                  label: 'Host a camp',
-                  body: 'You bring the students and the room. We bring kits, curriculum and instructors.',
-                  href: '/programs/host',
-                },
-                {
-                  label: 'How the kit got here',
-                  body: 'Every version of the robot, from V1 to the V6 in development.',
-                  href: '/kit/evolution',
-                },
-              ].map((link) => (
-                <li>
-                  <a
-                    href={href(link.href)}
-                    class="group flex items-baseline justify-between gap-6 py-5"
-                  >
-                    <span>
-                      <span class="block font-semibold text-ink underline decoration-border decoration-1 underline-offset-4 group-hover:decoration-electric-ink">
-                        {link.label}
-                      </span>
-                      <span class="mt-1 block text-[0.9375rem] text-ink-muted">{link.body}</span>
-                    </span>
-                    <span class="text-electric-ink" aria-hidden="true">→</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ) : (
-        /*
-          Section 8.2: with nothing open, show a deliberate empty state with an
-          interest-list action and a host-a-program action — never a stale
-          registration card left over from last season.
-        */
-        <EmptyState
-          title="No registration is open today"
-          body="We are planning future robotics programs and school partnerships. Join the interest list to hear first, or talk to us about bringing a program to your students."
-          primary={{ label: 'Join the interest list', href: '/contact' }}
-          secondary={{ label: 'Bring Eaglets to your school', href: '/programs/host' }}
-        />
-      )
-    }
-  </Section>
-
-  {/* --- Section 5: Student-built kit feature ---------------------------- */}
-  <Section>
-    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-      {/*
-        Cleared for use: hardware only, no identifiable people. This is why the
-        kit sections carry real photography at launch while the camp sections
-        wait on releases.
-      */}
-      {/* The mascot laser-engraved into the lid: the brand as something
-          students made, not a logo file. V3.6 itself appears in the version
-          row below. */}
-      <Figure
-        asset="kitAssembledLid"
-        ratio="portrait"
-        class="mx-auto w-full max-w-sm lg:max-w-md"
-        sizes="(min-width: 1024px) 50vw, 100vw"
-      />
-
-      <div>
-        <h2 class="text-h2">A robot built to be understood</h2>
-        <p class="mt-4 text-body-lg text-ink-muted">
-          Eaglets students design the kit themselves, and they design it to be
-          taken apart. The wiring stays visible and every part is within reach,
-          so campers can see how each piece connects to the next.
-        </p>
-
-        {/*
-          Four concepts, not a component list. Section 8.2 is explicit that this
-          must not become an unmaintainable bill of materials, and Section 2.2
-          notes kit versions change over time.
-        */}
-        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-          {
-            [
-              { label: 'Controller', body: 'Runs the program a student wrote.' },
-              { label: 'Motors and movement', body: 'Turns instructions into motion.' },
-              { label: 'Sensor input', body: 'Lets the robot react to the room.' },
-              /*
-                Section 8.2 lists this fourth concept as "Breadboard and
-                circuits". Confirmed, and no longer a judgement call.
-
-                It had been softened to "Circuits and wiring" because no
-                breadboard was visible in the V3.6 photograph or the assembly
-                close-up. The 2025-2026 Bill of Materials settles it: breadboards
-                are a line item, alongside 140 transistors "for Breadboards" and
-                breadboard jumper wire in two lengths. The photographs show the
-                2023-24 PCB build, which seated the controller directly on the
-                board; the camp kits from 2025 onward are breadboard-based.
-              */
-              { label: 'Breadboard and circuits', body: 'Makes every connection visible.' },
-            ].map((item) => (
-              <li class="border-t border-border pt-3">
-                <p class="font-semibold text-ink">{item.label}</p>
-                <p class="mt-1 text-[0.9375rem] text-ink-muted">{item.body}</p>
-              </li>
-            ))
-          }
-        </ul>
-
-        <div class="mt-8">
-          <Button href="/kit">Explore the kit</Button>
-        </div>
-      </div>
-    </div>
-
-    {/*
-      The kit's own history, from the team's photographs. Real iteration is
-      the clearest sign this was built by people, so it sits on the homepage.
-    */}
-    {
-      kitTimeline.length > 1 && (
-        <div class="mt-16 border-t border-border pt-8">
-          <div class="flex flex-wrap items-baseline justify-between gap-4">
-            <h3 class="text-h3">From V1 to V6</h3>
-            <a
-              href={href('/kit/evolution')}
-              class="inline-block py-2.5 font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
-            >
-              What changed each time
-            </a>
-          </div>
-          <ol class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {kitTimeline.map((v) => (
-              <li>
-                <Figure
-                  asset={v.data.mediaKey as MediaKey}
-                  ratio="square"
-                  widths={[320, 480, 640]}
-                  sizes="(min-width: 640px) 25vw, 50vw"
-                />
-                <p class="mt-2 font-display text-[0.9375rem] font-semibold">{v.data.version}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )
-    }
-  </Section>
-
-  {/* --- Software: Eaglets Code ------------------------------------------ */}
-  <Section class="border-t border-border">
-    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-      <div>
-        <h2 class="text-h2">Program it with {SOFTWARE_NAME}</h2>
-        <p class="mt-4 text-body-lg text-ink-muted">
-          Our own app for the kit. Students start by snapping blocks together,
-          then switch to the Python those blocks make, and send it to the robot
-          over USB. It also sets up a new robot, with no internet needed.
-        </p>
-        <p class="mt-4 text-ink-muted">
-          Free for Mac and Windows. Version {RELEASE.version}.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <Button href="/software">Download {SOFTWARE_NAME}</Button>
-        </div>
-      </div>
-      <div class="overflow-hidden rounded-card border border-border bg-white shadow-card-lift">
-        <Figure asset="softwareBlocksSimulator" ratio="natural" sizes="(min-width: 1024px) 55vw, 100vw" />
-      </div>
-    </div>
-  </Section>
-
-  {/* --- Section 6: Verified impact -------------------------------------- */}
-  <Section tone="inverse" title="What we have done so far">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
-      <div>
-        <h3 class="text-h3 text-white">Camp Code 2025</h3>
-        <p class="mt-4 leading-relaxed text-sky/85">
-          Camp Code took student-built robots and student-written curriculum to
-          communities across Texas, funded by the Texas Workforce Commission
-          through BEST of Texas Robotics. Campers assembled the robots
-          themselves, programmed them, and worked through engineering challenges
-          with high school instructors beside them.
-        </p>
-        <p class="mt-4 leading-relaxed text-sky/85">
-          The clearest outside account came from East Texas, where BEST Robotics'
-          national executive director told a reporter that the camps are created
-          by the Allen students, who write the curriculum and do the teaching.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <Button href="/programs/camp-code-2025" variant="inverse">
-            Read the case study
-          </Button>
-          <a
-            href={href('/impact')}
-            class="inline-block py-2.5 self-center font-semibold text-spark underline decoration-2 underline-offset-4 hover:text-white"
-          >
-            How we count
-          </a>
-        </div>
-      </div>
-
-      {
-        press.length > 0 && (
+    <section id="camp" class="camp-facts">
+      <div class="wide">
+        <h2>No experience needed.</h2>
+        <dl>
+          <div><dt>Cost</dt><dd>Free in partner communities. Our last camp at the Allen ISD STEAM Center cost $50, robot included. We haven’t set the next price. If you need help, ask us to waive the fee.</dd></div>
+          <div><dt>What to bring</dt><dd>A laptop for winter camps. We lend one at other camps and always provide tools and parts.</dd></div>
           <div>
-            <h3 class="label-technical !text-spark">In the news</h3>
-            <ul class="mt-4 space-y-4">
-              {press.map((item) => (
-                <li class="border-b border-white/15 pb-4 last:border-0">
-                  <a
-                    href={item.data.url}
-                    class="font-semibold text-white underline decoration-1 underline-offset-4 hover:text-spark"
-                    {...externalLinkAttrs}
-                  >
-                    {item.data.headline}
-                    <span class="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  <p class="mt-1 text-[0.875rem] text-sky/70">
-                    {item.data.publication} ·{' '}
-                    {new Intl.DateTimeFormat('en-US', {
-                      month: 'long',
-                      year: 'numeric',
-                      timeZone: 'America/Chicago',
-                    }).format(item.data.publishedOn)}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <p class="mt-5">
-              <a
-                href={href('/impact/news')}
-                class="font-semibold text-spark underline decoration-2 underline-offset-4 hover:text-white"
-              >
-                All coverage
-              </a>
-            </p>
+            <dt>When</dt>
+            {
+              dated.length > 0 ? (
+                dated.map((p) => <dd><a href={href(`/programs/${p.id}`)}>{p.title}</a>, {p.dates}</dd>)
+              ) : (
+                <dd>The next Camp Code dates aren’t set yet. <a href={href('/programs/current')}>Join the interest list</a>.</dd>
+              )
+            }
           </div>
-        )
-      }
-    </div>
-
-    {/*
-      No statistics band here on purpose — but the position has moved.
-
-      Section 2.6 rules out the "12 camps" and "10,000 participants" figures
-      until a register supports them, and that still holds. What is new as of
-      August 2026 is `src/content/impact-figures/press-reported.md`: the
-      $99,050 grant, the 200-plus kits, and the ten-camp series, each sourced to
-      published coverage a reader can open. Those three are complete apart from a
-      named second reviewer.
-
-      Add `verifiedBy` and `verifiedDate` to each, publish that file, and a
-      statistics band here becomes both possible and honest.
-    */}
-  </Section>
-
-  {/* --- Section 7: Host a program --------------------------------------- */}
-  <Section>
-    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-      <div>
-        <h2 class="text-h2">Bring a camp to your school</h2>
-        <p class="mt-4 max-w-xl text-body-lg text-ink-muted">
-          Camps hosted in partner communities are free for the students who
-          attend. If you have the room and the students but not the equipment
-          budget, that gap is the one we exist to close.
-        </p>
-
-        <dl class="mt-8 space-y-4">
-          {
-            [
-              ['Who it is for', 'Students in grades 3 through 8.'],
-              ['Formats', 'Introductory workshops, multi-session camps, classroom series, and demonstration stations.'],
-              ['Eaglets brings', 'Robot kits, curriculum, student instructors, laptops, and volunteer training.'],
-              ['You provide', 'Adult supervision, space and power, and your registration and consent process.'],
-            ].map(([term, def]) => (
-              <div class="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                <dt class="label-technical pt-1">{term}</dt>
-                <dd class="text-ink">{def}</dd>
-              </div>
-            ))
-          }
         </dl>
-
-        <div class="mt-9">
-          <Button href="/programs/host" size="lg">Plan a program</Button>
-        </div>
       </div>
+    </section>
 
-      <Figure
-        asset="programClassroomWide"
-        ratio="portrait"
-        sizes="(min-width: 1024px) 40vw, 100vw"
-      />
-    </div>
-  </Section>
-
-  {/* --- Section 8: Get involved ----------------------------------------- */}
-  <Section class="border-t border-border" title="Get involved">
-    <ul class="grid gap-x-10 gap-y-8 md:grid-cols-3">
-      {
-        [
-          {
-            title: 'Join as a technician',
-            body: 'Where most people start. Build and test kits, learn the curriculum, and help teach at camps. Three levels, each with a real bar to clear.',
-            action: 'See the technician pathway',
-            href: '/get-involved/officers',
-          },
-          {
-            title: 'Leadership roles',
-            body: 'Officers own the technical, financial, and programme sides of an organization that depends on them. All current roles are filled.',
-            action: 'View role availability',
-            href: '/get-involved/officers',
-          },
-          {
-            title: 'Sponsor a specific thing',
-            body: 'Not general support. Kits in students’ hands, or a camp at a school that could not otherwise afford the equipment.',
-            action: 'Sponsor Eaglets',
-            href: '/get-involved/sponsor',
-          },
-        ].map((card) => (
-          <li class="flex h-full flex-col border-t-2 border-ink pt-5">
-            <h3 class="text-h3">{card.title}</h3>
-            <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink-muted">
-              {card.body}
-            </p>
-            <p class="mt-6">
-              <a
-                href={href(card.href)}
-                class="inline-flex items-center gap-1.5 font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
-              >
-                {card.action}
-              </a>
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-  </Section>
-
-  {/* --- Section 9: Alumni or student story ------------------------------ */}
-  {
-    story && (
-      <Section tone="soft" title={story.data.title}>
-        <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-14">
-          <Figure asset="impactCompletedRobots" ratio="square" sizes="(min-width: 1024px) 33vw, 100vw" />
-          <div>
-            {story.data.quote && (
-              <blockquote class="text-h3 font-display leading-snug">
-                “{story.data.quote}”
-              </blockquote>
-            )}
-            <p class="mt-6 leading-relaxed text-ink-muted">{story.data.whatChanged}</p>
-            <p class="mt-6 font-semibold">
-              {story.data.subject}
-              {story.data.subjectRole && (
-                <span class="font-normal text-ink-muted"> {story.data.subjectRole}</span>
-              )}
-            </p>
-          </div>
+    <section class="at-camp" aria-labelledby="at-camp">
+      <div class="wide">
+        <h2 id="at-camp">At camp</h2>
+        <div class="photos">
+          {camp.map((p) => <Figure asset={p.asset} ratio="wide" caption={p.caption} sizes="(min-width: 60rem) 33vw, 100vw" />)}
         </div>
-      </Section>
-    )
-  }
+        {
+          press.length > 0 && (
+            <div class="news">
+              <h3>In the news</h3>
+              <ul>
+                {press.map(({ data }) => (
+                  <li>
+                    <a href={data.url} {...externalLinkAttrs}>{data.headline}<span class="sr-only"> (opens in a new tab)</span></a>{' '}
+                    <span>{data.publication}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+    </section>
 
+    <KitLibrary />
+    <BoardLesson />
+    <RedLight />
+  </KitUi>
 </BaseLayout>

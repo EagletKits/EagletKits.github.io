@@ -1,8 +1,7 @@
 ---
 title: Spring Robotics Camp 2023
 summary: >-
-  A seven-week camp that introduced the second kit iteration, adding sensors so
-  students could navigate an obstacle course.
+  A seven-week camp with the second version of the kit.
 publishState: published
 updated: 2026-08-07
 owner: President
@@ -32,10 +31,4 @@ sessions:
 # very file until 8 August 2026. Frontmatter comments are stripped.
 ---
 
-The longest program Eaglets has run. Over seven weeks, students worked with the
-second iteration of the kit and learned to use an ultrasonic distance sensor and
-a light-dependent resistor to steer a robot through an obstacle course.
-
-Adding sensors changed what the camp could teach. A robot that follows a fixed
-sequence teaches sequencing; a robot that reacts to what is in front of it
-teaches conditionals, and gives a student a reason to care about the difference.
+Students used an ultrasonic distance sensor and a light sensor to steer a robot through an obstacle course. This is the longest program Eaglets has run.

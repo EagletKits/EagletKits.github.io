@@ -3,180 +3,93 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
-import Figure from '../../components/Figure.astro';
-import Button from '../../components/Button.astro';
+import KitUi from '../../components/KitUi.astro';
+import KitNoScript from '../../components/KitNoScript.astro';
+import KitLibrary from '../../components/KitLibrary.astro';
 import { isVisible } from '../../lib/content';
-import type { MediaKey } from '../../lib/media';
+import { KITS } from '../../lib/kits';
 
 /*
-  Section 10.5: build the timeline from the existing V1, V2, V3.2, and V3.6
-  image folders, and show real engineering iteration including failures and
-  tradeoffs.
+  Section 10.5. The 3D library covers every version that has a photograph. The
+  written history (what each version fixed, and when) was reconstructed from
+  Drive and needs an officer's sign-off, so an entry's problem, change, lesson
+  and date show here only once that entry publishes.
 
-  This page splits the gate in two, because the photographs and the prose carry
-  different risk:
-
-    - The PHOTOGRAPHS are Eaglets' own hardware with no people in frame, and the
-      version labels are the organization's own — V3.6 is silkscreened on the
-      chassis. Those render now.
-    - The NARRATIVE (what problem each revision solved, what changed, what was
-      learned, and the dates) was reconstructed and needs the technical sign-off
-      Section 10.7 requires. It renders only once an entry publishes.
-
-  So the page is genuinely useful today and gets richer with one field change
-  per entry, instead of sitting empty behind an all-or-nothing gate.
+  Versions without a model get a one-line entry. V4 and V5 are left out of that
+  list because the library shows them; see the naming note in src/lib/kits.ts.
 */
+const versions = (await getCollection('kitVersions')).sort((a, b) => a.data.order - b.data.order);
+const shown = new Set(KITS.map((k) => k.name));
+const history = versions.filter(isVisible);
+const others = versions.filter((v) => !isVisible(v) && !shown.has(v.data.version));
 
-const versions = (await getCollection('kitVersions')).sort(
-  (a, b) => a.data.order - b.data.order
-);
-
-const anyNarrative = versions.some(isVisible);
+const problems = [
+  'Repeating a turn accurately',
+  'Longer battery life',
+  'Wheels that stay straight after a drop',
+  'Motor wires that don’t work loose',
+  'Complete CAD files',
+  'Stronger assembly',
+];
 ---
 
 <BaseLayout
-  title="Kit Evolution"
-  description="Every version of the Eaglets robot kit, and what each revision was trying to fix."
+  title="Older kits"
+  description="Photos and 3D models show how the Eaglets robot kit has changed."
 >
+  <KitNoScript slot="head" />
   <PageHero
-    title="How the kit evolved"
-    intro="Every version of the kit, from the first prototype to the V6 now in development. Each one fixed problems found in the last."
+    title="How the kit changed"
     breadcrumbs={[
       { label: 'Home', href: '/' },
-      { label: 'The Kit', href: '/kit' },
-      { label: 'Evolution' },
+      { label: 'The kit', href: '/kit' },
+      { label: 'Older kits' },
     ]}
   />
 
-  <Section>
-    {
-      versions.length === 0 ? (
-        <p class="text-body-lg text-ink-muted">
-          The kit timeline is being documented. Check back soon.
-        </p>
-      ) : (
-        <ol class="space-y-16 lg:space-y-24">
-          {versions.map((entry, i) => {
-            const showNarrative = isVisible(entry);
-            const flip = i % 2 === 1;
-            return (
-              <li>
-                <div
-                  class:list={[
-                    'grid items-center gap-10 lg:grid-cols-2 lg:gap-16',
-                    flip && 'lg:[&>*:first-child]:order-2',
-                  ]}
-                >
-                  {entry.data.mediaKey ? (
-                    /*
-                      Natural aspect, not a fixed frame. The kit photographs
-                      range from square to 4:3, and forcing them all to 16:10
-                      cropped the top off the taller ones — on a page whose
-                      whole job is showing how the hardware changed, cropping
-                      the hardware is the one thing not to do.
-                    */
-                    <Figure
-                      asset={entry.data.mediaKey as MediaKey}
-                      ratio="natural"
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                    />
-                  ) : (
-                    <div class="rounded-card border border-dashed border-border-strong bg-sky p-12 text-center text-[0.875rem] text-ink-muted">
-                      No photograph on file for this revision.
-                    </div>
-                  )}
+  <KitUi warn>
+    <KitLibrary />
+  </KitUi>
 
-                  <div>
-                    <p class="label-technical text-electric-ink">
-                      Generation {i + 1}
-                    </p>
-                    <h2 class="mt-2 text-h2">{entry.data.version}</h2>
-
-                    {showNarrative ? (
-                      <>
-                        <p class="mt-1 text-[0.9375rem] text-ink-muted">
-                          {entry.data.approximateDate}
-                        </p>
-                        <dl class="mt-7 space-y-5">
-                          <div>
-                            <dt class="label-technical">The problem</dt>
-                            <dd class="mt-1.5 leading-relaxed text-ink-muted">
-                              {entry.data.problem}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt class="label-technical">What changed</dt>
-                            <dd class="mt-1.5 leading-relaxed text-ink-muted">
-                              {entry.data.changed}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt class="label-technical">What we learned</dt>
-                            <dd class="mt-1.5 leading-relaxed text-ink-muted">
-                              {entry.data.learned}
-                            </dd>
-                          </div>
-                        </dl>
-                      </>
-                    ) : (
-                      <p class="mt-4 leading-relaxed text-ink-muted">
-                        {entry.data.summary}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </li>
-            );
-          })}
+  {
+    history.length > 0 && (
+      <Section title="What changed">
+        <ol class="space-y-12">
+          {history.map(({ data }) => (
+            <li>
+              <h3 class="text-h3">{data.version}</h3>
+              <p class="mt-1 text-ink-muted">{data.approximateDate}</p>
+              <dl class="mt-4 max-w-3xl space-y-3">
+                <div><dt class="font-semibold">Problem</dt><dd>{data.problem}</dd></div>
+                <div><dt class="font-semibold">Change</dt><dd>{data.changed}</dd></div>
+                <div><dt class="font-semibold">Lesson</dt><dd>{data.learned}</dd></div>
+              </dl>
+            </li>
+          ))}
         </ol>
-      )
-    }
+      </Section>
+    )
+  }
 
-    {
-      !anyNarrative && versions.length > 0 && (
-        <p class="mt-16 max-w-2xl rounded-card border border-border bg-sky p-6 text-[0.9375rem] leading-relaxed text-ink-muted">
-          The detailed history behind each revision, meaning what problem it solved,
-          what changed, and what the team learned, is being confirmed with the technical officers and will be added here.
-        </p>
-      )
-    }
-  </Section>
+  {
+    others.length > 0 && (
+      <Section title="Not in 3D yet">
+        <dl class="grid gap-x-12 gap-y-8 md:grid-cols-2">
+          {others.map(({ data }) => (
+            <div>
+              <dt class="font-display text-h3 font-bold">{data.version}</dt>
+              <dd class="mt-2 max-w-prose text-ink-muted">{data.summary}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+    )
+  }
 
-  {/* --- Current engineering goals ---------------------------------------- */}
-  <Section
-    tone="soft"
-    title="Open problems"
-  >
-    {/*
-      Section 10.6: publish these only as a curated "what we are improving"
-      section, and do not promise features that are still experimental. Framed
-      as open problems rather than upcoming features for exactly that reason.
-    */}
-    <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        [
-          'Turns that repeat accurately, every time',
-          'Longer runtime on a single battery',
-          'Wheel alignment that survives a drop',
-          'Motor connections that do not work loose',
-          'Complete CAD documentation',
-          'More durable assembly methods',
-        ].map((goal) => (
-          <li class="flex items-start gap-3 border-b border-border py-3">
-            <span
-              class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-spark-ink"
-              aria-hidden="true"
-            />
-            <span class="text-[0.9375rem] leading-relaxed">{goal}</span>
-          </li>
-        ))
-      }
+  {/* Section 10.6: problems being worked on, never promised features. */}
+  <Section tone="soft" title="What we’re working on">
+    <ul class="grid gap-x-12 gap-y-3 text-body-lg sm:grid-cols-2">
+      {problems.map((p) => <li>{p}</li>)}
     </ul>
-
-    <div class="mt-10">
-      <Button href="/get-involved/officers" variant="secondary">
-        See leadership role availability
-      </Button>
-    </div>
   </Section>
 </BaseLayout>

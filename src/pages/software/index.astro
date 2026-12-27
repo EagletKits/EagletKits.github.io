@@ -19,27 +19,27 @@ import { RELEASE, SOFTWARE_NAME, SOURCE_REPO, checksumsUrl, docUrl, downloadUrl,
 const features = [
   {
     title: 'Blocks',
-    body: 'Snap blocks together to drive, read sensors and light up the robot. Checks catch an empty slot or a missing start block before anything runs.',
+    body: 'Snap blocks together to drive, read sensors and turn on lights. The app warns you about empty slots and missing start blocks.',
   },
   {
     title: 'Python',
-    body: 'Switch to Code to see the exact MicroPython the robot runs, or write your own. If a program crashes, the line it stopped on is highlighted.',
+    body: 'See the MicroPython code for your blocks or write your own. If your program crashes, the app highlights the line where it stopped.',
   },
   {
     title: 'Simulator',
-    body: 'A practice robot on screen, with a distance sensor, lights and a maze. Useful when there are fewer robots than students.',
+    body: 'Practice on screen with a robot, distance sensor, lights and a maze.',
   },
   {
-    title: 'Sets up the robot',
-    body: 'Installs MicroPython onto a Raspberry Pi Pico 2 or Pico straight from the app, with no internet needed, and copies over the robot library.',
+    title: 'Robot setup',
+    body: 'Install MicroPython and the robot library on a Raspberry Pi Pico 2 or Pico without internet.',
   },
   {
     title: 'Shell and files',
-    body: 'Try Python one line at a time, see and manage the files on the robot, and graph the numbers a program prints.',
+    body: 'Run Python one line at a time, manage files on the robot and graph the numbers a program prints.',
   },
   {
     title: 'For teachers',
-    body: 'Beginner mode keeps the first lessons simple. Teacher debug mode shows board details and a log you can copy and send.',
+    body: 'Beginner mode keeps the first lessons simple. Teacher debug mode shows board details and a log you can copy.',
   },
 ];
 
@@ -47,18 +47,18 @@ const mb = (n: number) => formatMB(n);
 ---
 
 <BaseLayout
-  title={`${SOFTWARE_NAME}: Download | Eaglets`}
-  description={`Download ${SOFTWARE_NAME}, the free block and Python programming app for the Eaglets robot kit. For Mac and Windows.`}
+  title={`Download ${SOFTWARE_NAME} | Eaglets`}
+  description={`Download ${SOFTWARE_NAME} for free on Mac or Windows. Program the Eaglets robot with blocks or Python.`}
 >
   <PageHero
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Software' }]}
     title={SOFTWARE_NAME}
-    intro="The app students use to program the Eaglets robot. Start with blocks, move on to Python, and send programs to the robot over USB. Free, for Mac and Windows."
+    intro="Eaglets Code is free for Mac and Windows. Program the robot with blocks or Python and send your code over USB."
     primary={{ label: 'Download', href: '/software#download' }}
   />
 
   <section class="border-b border-border bg-surface">
-    <div class="mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-5 pt-12 pb-16 sm:px-6 lg:px-14">
       <div class="overflow-hidden rounded-card border border-border bg-white shadow-card-lift">
         <Figure asset="softwareBlocksSimulator" ratio="natural" priority sizes="(min-width: 1280px) 1216px, 100vw" widths={[640, 1280, 1920, 2560]} />
       </div>
@@ -69,10 +69,10 @@ const mb = (n: number) => formatMB(n);
     {
       RELEASE.earlyRelease && (
         <div class="mb-10 max-w-3xl rounded-card border border-status-waitlist-ink/25 bg-status-waitlist-surface p-5">
-          <p class="font-semibold text-ink">This is an early release</p>
+          <p class="font-semibold text-ink">Early release</p>
           <p class="mt-1.5 text-[0.9375rem] text-ink-muted">
-            It has been tested on a real Raspberry Pi Pico, but not yet on the V6 robot, which is still being built. Keep the
-            wheels off the table the first time you run a new program, and treat the robot's power switch as the emergency stop.
+            Tested on a real Raspberry Pi Pico, but not yet on the V6 robot. Keep the wheels off the table the first time you
+            run a new program. Use the robot’s power switch as the emergency stop.
           </p>
         </div>
       )
@@ -114,11 +114,11 @@ const mb = (n: number) => formatMB(n);
 
     <details class="mt-6 max-w-4xl rounded-card border border-border bg-white px-5 py-1.5">
       {/* py-2.5 keeps the toggle a 44px+ touch target (check:layout). */}
-      <summary class="cursor-pointer py-2.5 font-semibold">Check a download</summary>
+      <summary class="cursor-pointer py-2.5 font-semibold">Verify a download</summary>
       <p class="mt-3 text-[0.9375rem] text-ink-muted">
         Each file's SHA-256 checksum should match the one below. On a Mac, run <code class="font-mono text-[0.875rem]">shasum -a 256</code> followed by the
-        file name in Terminal. On Windows, run <code class="font-mono text-[0.875rem]">certutil -hashfile</code> followed by the file name and
-        <code class="font-mono text-[0.875rem]">SHA256</code>. The same list is in
+        file name in Terminal. On Windows, run <code class="font-mono text-[0.875rem]">certutil -hashfile</code> followed by the file name and{' '}
+        <code class="font-mono text-[0.875rem]">SHA256</code>. The same checksums are in{' '}
         <a href={checksumsUrl} class="text-electric-ink underline underline-offset-4">SHA256SUMS.txt</a>.
       </p>
       <dl class="mt-4 mb-3 space-y-3">
@@ -134,7 +134,7 @@ const mb = (n: number) => formatMB(n);
     </details>
   </Section>
 
-  <Section tone="soft" title="What's in it">
+  <Section tone="soft" title="Features">
     <ul class="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
       {
         features.map((f) => (
@@ -151,7 +151,7 @@ const mb = (n: number) => formatMB(n);
     </div>
   </Section>
 
-  <Section title="Installing">
+  <Section title="Installation">
     <div class="grid gap-10 md:grid-cols-2">
       <div>
         <h3 class="text-h3">Mac</h3>
@@ -171,8 +171,7 @@ const mb = (n: number) => formatMB(n);
       </div>
     </div>
     <p class="mt-8 max-w-3xl text-[0.9375rem] text-ink-muted">
-      Those warnings appear because the app isn't signed with an Apple or Microsoft developer certificate yet. They show up
-      once, the first time you open it.
+      These warnings appear once because the app isn’t signed with an Apple or Microsoft developer certificate yet.
     </p>
   </Section>
 
@@ -183,31 +182,30 @@ const mb = (n: number) => formatMB(n);
       <dt class="font-semibold">Robot</dt>
       <dd class="text-ink-muted">An Eaglets robot with a Raspberry Pi Pico 2 (the V6 kit). An original Raspberry Pi Pico works too.</dd>
       <dt class="font-semibold">Cable</dt>
-      <dd class="text-ink-muted">A USB data cable. Some cables only charge; if the robot doesn't show up, try another.</dd>
+      <dd class="text-ink-muted">A USB data cable. Some cables only charge. If the robot doesn’t show up, try another cable.</dd>
       <dt class="font-semibold">Internet</dt>
-      <dd class="text-ink-muted">Only to download the app. Everything else, including installing MicroPython, works offline.</dd>
+      <dd class="text-ink-muted">Only to download the app.</dd>
     </dl>
   </Section>
 
-  <Section title="Privacy and source code">
+  <Section title="Privacy and code">
     <div class="grid max-w-5xl gap-10 md:grid-cols-2">
       <div>
-        <h3 class="text-[1.0625rem] font-semibold">Nothing leaves the computer</h3>
+        <h3 class="text-[1.0625rem] font-semibold">Privacy</h3>
         <p class="mt-2 text-ink-muted">
-          Eaglets Code has no accounts, ads or tracking, and doesn't connect to the internet. Programs are saved on the computer
-          and copied to the robot over USB.
+          Eaglets Code has no accounts, ads or tracking and doesn’t connect to the internet. It saves programs on the computer
+          and copies them to the robot over USB.
         </p>
         <p class="mt-3">
           <a href={docUrl('PRIVACY.md')} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong" {...externalLinkAttrs}>
-            Read the app's privacy policy<span class="sr-only"> (opens in a new tab)</span>
+            Privacy policy<span class="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
       </div>
       <div>
         <h3 class="text-[1.0625rem] font-semibold">Open source</h3>
         <p class="mt-2 text-ink-muted">
-          Built by Eaglets students and released under the MIT licence. Teachers can read the instructor guide, including the
-          robot safety checklist, alongside the code.
+          Eaglets students built the app and released the code under the MIT license. The instructor guide includes a robot safety checklist.
         </p>
         <p class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
           <a href={SOURCE_REPO} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4 hover:text-electric-ink-strong" {...externalLinkAttrs}>
@@ -220,7 +218,7 @@ const mb = (n: number) => formatMB(n);
       </div>
     </div>
     <p class="mt-12 text-[0.9375rem] text-ink-muted">
-      Questions or a problem with the app? <a href={href('/contact')} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4">Get in touch</a>.
+      <a href={href('/contact')} class="font-semibold text-electric-ink underline decoration-1 underline-offset-4">Report a problem with the app</a>.
     </p>
   </Section>
 </BaseLayout>

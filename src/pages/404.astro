@@ -6,38 +6,32 @@ import { href } from '../lib/paths';
 
 <BaseLayout
   title="Page not found"
-  description="That page does not exist. Here is where to go instead."
+  description="That page does not exist."
   noindex
 >
   <section class="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 lg:py-32">
-    <p class="label-technical text-electric-ink">Error 404</p>
-    <h1 class="mt-4 text-h1">This page does not exist</h1>
-    <p class="mx-auto mt-5 max-w-xl text-body-lg text-ink-muted">
-      The link may be out of date, or the page may have moved when the site was
-      rebuilt. Nothing you did wrong.
-    </p>
+    <h1 class="text-h1">Page not found</h1>
+    <p class="mx-auto mt-5 max-w-xl text-body-lg text-ink-muted">The link may be old, or the page may have moved.</p>
 
     <div class="mt-10 flex flex-wrap justify-center gap-3">
-      <Button href="/" size="lg">Go to the homepage</Button>
+      <Button href="/" size="lg">Home</Button>
       <Button href="/programs" size="lg" variant="secondary">See programs</Button>
     </div>
 
-    <nav aria-label="Common destinations" class="mt-16 text-left">
-      <h2 class="label-technical text-center">Looking for one of these?</h2>
-      <ul class="mx-auto mt-6 grid max-w-xl gap-3 sm:grid-cols-2">
+    <nav aria-label="Other pages" class="mt-14">
+      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-2">
         {
           [
-            { label: 'Programs and registration', href: '/programs' },
-            { label: 'Bring Eaglets to your school', href: '/programs/host' },
+            { label: 'Host a camp', href: '/programs/host' },
             { label: 'The robot kit', href: '/kit' },
-            { label: 'Volunteer or apply', href: '/get-involved' },
-            { label: 'Resources and tutorials', href: '/resources' },
-            { label: 'Contact us', href: '/contact' },
+            { label: 'Get involved', href: '/get-involved' },
+            { label: 'Tutorials', href: '/resources' },
+            { label: 'Contact', href: '/contact' },
           ].map((link) => (
             <li>
               <a
                 href={href(link.href)}
-                class="block rounded-card border border-border bg-white px-5 py-3 font-medium hover:border-border-strong hover:text-electric-ink"
+                class="inline-block py-2.5 font-semibold text-electric-ink underline decoration-2 underline-offset-4 hover:text-electric-ink-strong"
               >
                 {link.label}
               </a>

@@ -210,6 +210,28 @@ export const MEDIA = {
       'technical team confirms it. The chassis silkscreen reads "EAGLETS V3.6 ' +
       '2023 BY EAGLE ROBOTICS".',
   },
+  kitV4: {
+    file: '03-kit-and-engineering/kit-version-4.jpg',
+    alt: 'Black Elegoo Uno R3 at the back of the base, with a separate white breadboard in front.',
+    permission: 'cleared',
+    sourceEvent: 'Team photo, December 2026',
+    driveFileId: 'none (photo supplied by Jamal, not in Drive)',
+    brief: 'Kit V4, the Uno R3 build with its lid off.',
+    notes:
+      'Checked 27 December 2026: hardware only, no people, no location or camera ' +
+      'metadata. Jamal approved it for publication the same day.',
+  },
+  kitV5: {
+    file: '03-kit-and-engineering/kit-version-5.jpg',
+    alt: 'Green Pico on a white carrier board between two yellow motors, with a purple battery holder.',
+    permission: 'cleared',
+    sourceEvent: 'Team photo, December 2026',
+    driveFileId: 'none (photo supplied by Jamal, not in Drive)',
+    brief: 'Kit V5, the Pico build with its lid off.',
+    notes:
+      'Checked 27 December 2026: hardware only, no people, no location or camera ' +
+      'metadata. Jamal approved it for publication the same day.',
+  },
   kitAssemblyCloseUp: {
     file: '03-kit-and-engineering/kit-assembly-close-up.jpg',
     alt: 'Close-up of hands assembling an Eaglets robot, with motors, wiring, and a microcontroller visible.',

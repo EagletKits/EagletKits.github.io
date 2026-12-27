@@ -2,46 +2,43 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
-import Button from '../../components/Button.astro';
 import Figure from '../../components/Figure.astro';
 import { CONTACTS } from '../../lib/site';
 
 const work = [
-  { title: 'Assemble and test kits', body: 'Build kits before a camp and test every one. A kit that fails on the day costs a camper an hour.' },
-  { title: 'Learn the curriculum', body: 'Know the lesson well enough to teach it when a student asks something off-script.' },
-  { title: 'Help teach coding and electronics', body: 'Work with small groups, mostly by asking questions rather than giving answers.' },
-  { title: 'Prepare materials', body: 'Sort parts, pack boxes, print worksheets, charge batteries.' },
-  { title: 'Support check-in and room setup', body: 'Get the room ready before students arrive and reset it after.' },
-  { title: 'Document approved activities', body: 'Photograph and write up programs, within the permission rules.' },
-  { title: 'Help with sponsor research and outreach', body: 'Find organizations who might fund or host, and help make the ask.' },
-  { title: 'Improve technical documentation', body: 'Write down what you had to figure out, so the next person does not have to.' },
+  { title: 'Kits', body: 'Build and test each kit before camp.' },
+  { title: 'Teaching', body: 'Learn the lessons and help small groups with coding and electronics.' },
+  { title: 'Camp days', body: 'Set up the room, check students in and put the room back in order afterward.' },
+  { title: 'Materials', body: 'Sort parts, pack boxes, print worksheets and charge batteries.' },
+  { title: 'Outreach', body: 'Find organizations that might fund or host a camp.' },
+  { title: 'Photos and guides', body: 'Take approved photos and write down how things work.' },
 ];
 
 const expectations = [
   'Attend training before your first program',
-  'Show up for the programs you signed up for, on time',
+  'Arrive on time for programs you signed up for',
   'Reply to messages within a couple of days',
-  'Follow the conduct rules around minors, without exception',
-  'Respect every host site’s own rules while you are there',
-  'Complete any district or partner requirements the host asks for',
-  'Never collect student data independently. Registration and consent stay with the host',
+  'Always follow the conduct rules around minors',
+  'Follow the host site’s rules',
+  'Meet all district and host requirements',
+  'Never collect student data yourself. The host handles registration and consent',
 ];
 ---
 
 <BaseLayout
   title="Volunteer with Eaglets"
-  description="What Eaglets volunteers do, what is expected, and how to get started."
+  description="What Eaglets volunteers do and how to join."
 >
   <PageHero
     title="Volunteer with Eaglets"
-    intro="Volunteers build and test kits, help teach at camps, and help younger students build with confidence."
+    intro="You don’t need experience for most roles. Email us your grade, any robotics or coding experience and how much time you have."
     breadcrumbs={[
       { label: 'Home', href: '/' },
-      { label: 'Get Involved', href: '/get-involved' },
+      { label: 'Get involved', href: '/get-involved' },
       { label: 'Volunteer' },
     ]}
     primary={{
-      label: 'Email us about volunteering',
+      label: 'Email us',
       href: `mailto:${CONTACTS.volunteer}?subject=${encodeURIComponent('Volunteering with Eaglets')}`,
       external: true,
     }}
@@ -64,10 +61,7 @@ const expectations = [
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
       <Figure asset="volunteerPlanningMaze" ratio="wide" sizes="(min-width: 1024px) 45vw, 100vw" />
       <div>
-        <h2 class="text-h2">What is expected</h2>
-        <p class="mt-4 leading-relaxed text-ink-muted">
-          What we ask of every volunteer.
-        </p>
+        <h2 class="text-h2">What we expect</h2>
         <ul class="mt-7 space-y-3">
           {
             expectations.map((item) => (
@@ -89,28 +83,6 @@ const expectations = [
             ))
           }
         </ul>
-      </div>
-    </div>
-  </Section>
-
-  <Section>
-    <div class="rounded-card border border-border bg-white p-8 text-center sm:p-12">
-      <h2 class="text-h2">Ready to start?</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-body-lg text-ink-muted">
-        Email us and tell us a bit about yourself: your grade, whether you have
-        done anything with robotics or code before, and how much time you can give. No experience needed for most of what we do.
-      </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <Button
-          href={`mailto:${CONTACTS.volunteer}?subject=${encodeURIComponent('Volunteering with Eaglets')}`}
-          size="lg"
-          external
-        >
-          Email us about volunteering
-        </Button>
-        <Button href="/get-involved/officers" size="lg" variant="secondary">
-          View leadership role availability
-        </Button>
       </div>
     </div>
   </Section>

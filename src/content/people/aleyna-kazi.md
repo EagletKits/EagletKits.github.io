@@ -9,8 +9,7 @@ name: Aleyna Kazi
 role: Media Officer
 group: leadership
 responsibility: >-
-  Graphics, photography, and social media, and keeps this website current on
-  camps and outreach.
+  Creates graphics, takes photos and manages social media and this website.
 nameApprovedForPublication: true
 order: 50
 
