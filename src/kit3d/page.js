@@ -39,7 +39,18 @@ function load3d() {
   return loading;
 }
 function loadOn(el) {
-  for (const type of ['pointerenter', 'pointerdown', 'focusin']) el.addEventListener(type, load3d, { once: true });
+  for (const type of ['pointerdown', 'focusin']) el.addEventListener(type, load3d, { once: true });
+  // Scrolling slides a robot under a still cursor, and browsers report that as pointing. Wait for the mouse to move.
+  let last = null;
+  const point = (e) => {
+    if (last && (last[0] !== e.screenX || last[1] !== e.screenY)) {
+      el.removeEventListener('pointermove', point);
+      load3d();
+    }
+    last = [e.screenX, e.screenY];
+  };
+  el.addEventListener('pointermove', point);
+  el.addEventListener('pointerleave', () => (last = null));
 }
 
 // Leader lines between a view's parts and its labels. nodes are the labels, in the order of items.

@@ -31,6 +31,12 @@ async function open(path, options = {}, init) {
   await page.goto(BASE + path, { waitUntil: 'networkidle' });
   return { page, log, close: () => context.close() };
 }
+// A real mouse sends many small moves, so this does too.
+const point = async (page, sel) => {
+  await page.locator(sel).hover();
+  const { x, y, width, height } = await page.locator(sel).boundingBox();
+  await page.mouse.move(x + width / 2 + 20, y + height / 2, { steps: 5 });
+};
 const live = (page, sel) => page.waitForSelector(`${sel}.live`, { timeout: 20000 });
 const overlap = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
 const still = (page, view) => page.waitForFunction((v) => { const k = window.eaglets[v]; return Math.abs(k.open - k.goal) < 0.001 && !k.drop; }, view, { timeout: 15000 });
@@ -43,7 +49,15 @@ async function hero() {
   });
   await page.waitForTimeout(500);
   check('home: reading the whole page downloads no 3D code', log.stage === 0, `${log.stage} requests`);
-  await page.mouse.move(700, 500);
+  // Rest the cursor on a section with no robot, then scroll every robot under it.
+  await page.evaluate(() => document.querySelector('.camp-facts').scrollIntoView({ block: 'center' }));
+  await page.mouse.move(700, 450);
+  for (const y of [0, 0.25, 0.5, 0.75, 1, 0]) {
+    await page.evaluate((f) => scrollTo(0, f * document.body.scrollHeight), y);
+    await page.waitForTimeout(250);
+  }
+  check('home: scrolling a robot under a still cursor downloads no 3D code', log.stage === 0, `${log.stage} requests`);
+  await page.mouse.move(720, 500, { steps: 5 });
   await live(page, '.hero');
   check('home: pointing at the robot loads it once', log.stage === 1, `${log.stage} requests`);
   await page.click('.stops [data-open="1"]');
@@ -65,7 +79,7 @@ async function hero() {
 
 async function library() {
   const { page, log, close } = await open('/kit/evolution/');
-  await page.locator('#library').hover();
+  await point(page, '#library');
   await live(page, '#case');
   const wrong = [];
   for (const id of await page.$$eval('.shelf input', (n) => n.map((i) => i.value))) {
@@ -98,7 +112,7 @@ async function lesson() {
   // Sound covers 34.3 cm in a millisecond, there and back.
   const bad = read.filter(([cm, dist, echo, ask, motors]) => parseFloat(dist) !== cm || Math.abs(parseFloat(echo.match(/[\d.]+/)[0]) - (2 * cm) / 34.3) > 0.0501 || !ask.includes(`${cm} less than 10`) || motors !== (cm < 10 ? 'Motors off' : 'Motors on'));
   check('lesson: all 59 wall positions give the right echo, question and motors', read.length === 59 && bad.length === 0, bad[0]?.join(' | '));
-  await page.locator('#board-view').hover();
+  await point(page, '#board-view');
   await live(page, '#bench');
   check('lesson: the board loads in 3D', log.stage === 1);
   check('lesson: “Write your own rule” reaches the game', (await page.getAttribute('.note a', 'href')).endsWith('/#challenge'));
