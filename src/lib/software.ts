@@ -29,12 +29,12 @@ export interface Download {
 }
 
 export const RELEASE = {
-  version: '1.1.0',
+  version: '1.2.0',
   /** ISO date the release was published. */
-  date: '2026-11-27',
+  date: '2026-12-29',
   /**
    * True until the app has driven a real Eaglets V6 robot. Shown as a notice
-   * on the download page. As of this release it has run on a real Raspberry
+   * on the download page. Version 1.1.0 ran on a real Raspberry
    * Pi Pico (installer, connect, Shell, Run/Stop, files, reconnect), but the
    * V6.2 board has not been built.
    */
@@ -44,25 +44,25 @@ export const RELEASE = {
       platform: 'mac-arm64',
       label: 'Mac with Apple silicon',
       detail: 'M1 and later',
-      file: 'Eaglets-Code-1.1.0-mac-arm64.dmg',
-      bytes: 121_322_577,
-      sha256: '48fb293f49eb53b1cd87a614b76c5ab56665d7c764bf3bdb55e836d69c6b6b09',
+      file: 'Eaglets-Code-1.2.0-mac-arm64.dmg',
+      bytes: 121_407_067,
+      sha256: 'f8035670886b5fba0cab5ec1dd35c26bd3cee9718a8103993f34ed7114768ff6',
     },
     {
       platform: 'mac-x64',
       label: 'Mac with Intel',
       detail: 'Older Macs',
-      file: 'Eaglets-Code-1.1.0-mac-x64.dmg',
-      bytes: 128_474_162,
-      sha256: 'e06b739034cd7086b92882f57654d48efc196e156d7202151f00e64383934323',
+      file: 'Eaglets-Code-1.2.0-mac-x64.dmg',
+      bytes: 128_583_530,
+      sha256: '9a4dfb1d84645d6d9085798d9d265a951d9750e74b7ddf877e4bad1479a1ed09',
     },
     {
       platform: 'windows',
       label: 'Windows',
       detail: 'Windows 10 and 11, 64-bit',
-      file: 'Eaglets-Code-1.1.0-win-x64.exe',
-      bytes: 122_575_601,
-      sha256: '162d66d933ed7b370e08e798fd21f5be41fe819de9103e157a4516aee8954d77',
+      file: 'Eaglets-Code-1.2.0-win-x64.exe',
+      bytes: 122_664_075,
+      sha256: '42f3b3ba1e00e9421ad3dc65c7464221ab0db43bd8bad8a1f7bea413349acbb2',
     },
   ] satisfies Download[],
 } as const;
