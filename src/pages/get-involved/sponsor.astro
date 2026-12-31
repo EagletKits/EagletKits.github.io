@@ -27,11 +27,8 @@ import { formatDate } from '../../lib/programs';
        the footer names that entity and its EIN, and the FAQ below still tells a
        sponsor to ask rather than making a tax claim on a webpage.
 
-  The kit half of the budget no longer matches the packet, which had $7,000 for
-  50 kits with $3,000 of it for circuit boards. Jamal asked for a realistic
-  reprice on 27 December 2026. The working is in
-  EagletsPCB-V6.2/pricing/BUDGET-50-KITS.md, outside this repository. The board
-  line is an estimate until PCBWay quotes. Outreach is still the packet's.
+  Kit targets use the December 29 modular BOM, rounded by category for fundraising.
+  The order estimate includes a 10% reserve. Outreach follows the original packet.
 */
 
 /** Sponsorship Packet 2026-2027, "Sponsorship Levels". */
@@ -95,13 +92,14 @@ const BENEFITS = [
 /** Whole dollars. The subtotals and the price per kit are added up from these. */
 const BUDGET = {
   kits: [
-    { label: 'Electronics, including sensors and motors', amount: 2600 },
-    { label: 'Printed circuit boards and assembly', amount: 500 },
+    { label: 'Electronics, motors and cables', amount: 2750 },
+    { label: 'Circuit boards, sockets and assembly', amount: 600 },
     { label: 'Hardware, including filament and screws', amount: 100 },
     { label: 'Shipping and packaging', amount: 150 },
-    { label: 'Reserve for price changes', amount: 350 },
+    { label: 'Reserve for price changes', amount: 400 },
   ],
   kitsCount: 50,
+  orderEstimate: 3827.20,
   outreach: [
     { label: 'Marketing materials', amount: 1000 },
     { label: 'Apparel and printing', amount: 1000 },
@@ -260,13 +258,15 @@ const uses = [
   <Section tone="soft" title="Budget">
     <div class="max-w-3xl">
       <p class="text-body-lg leading-relaxed text-ink-muted">
-        Our preliminary 2026&ndash;2027 budget covers {BUDGET.kitsCount} kits.
+        We’re raising <strong>{usd(total(BUDGET.kits))}</strong> so {BUDGET.kitsCount} students
+        can each build a robot and take it home. That’s <strong>{usd(perKit)} per student</strong>.
+        We budget for outreach separately.
       </p>
     </div>
 
     <div class="mt-10 grid gap-6 md:grid-cols-2">
       <div class="rounded-card border border-border bg-white p-7">
-        <h3 class="text-h3">Robot kits</h3>
+        <h3 class="text-h3">Robot kit funding goal</h3>
         <dl class="mt-5 space-y-3 text-[0.9375rem]">
           {
             BUDGET.kits.map((line) => (
@@ -303,10 +303,10 @@ const uses = [
     </div>
 
     <p class="mt-8 max-w-3xl text-[0.875rem] leading-relaxed text-ink-muted">
-      That’s about <strong>{usd(perKit)} per student kit</strong>, including spares.
-      Part prices are from October and December 2026. The wood is donated. We still
-      need a quote for the circuit boards. Ask us before committing to fund a
-      specific item.
+      Our December 29 estimate for {BUDGET.kitsCount} kits is {BUDGET.orderEstimate.toLocaleString('en-US', { style: 'currency', currency: 'USD' })},
+      including spare parts and a 10% reserve. We rounded up
+      the funding goal while we wait for a quote on the new boards. The design uses
+      plug-in parts so a student can swap a damaged controller without soldering.
     </p>
   </Section>
 
