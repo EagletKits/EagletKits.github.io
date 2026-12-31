@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
 import Button from '../../components/Button.astro';
 import Figure from '../../components/Figure.astro';
-import { CONTACTS, BUILD_DATE, MAILING_ADDRESS } from '../../lib/site';
+import { CONTACTS, BUILD_DATE, PAYEE } from '../../lib/site';
 import { formatDate } from '../../lib/programs';
 
 /*
@@ -22,10 +22,8 @@ import { formatDate } from '../../lib/programs';
        addresses and cell phone numbers. Section 7.3 forbids personal student
        phone numbers or email on the public site. Sponsors reach the shared
        inbox instead.
-    2. The packet's flat claim that "Donations are tax-deductible". The only
-       tax-exempt entity the packet actually identifies is the Booster Club, so
-       the footer names that entity and its EIN, and the FAQ below still tells a
-       sponsor to ask rather than making a tax claim on a webpage.
+    2. The packet's payee, EIN, mailing address and "Donations are tax-deductible".
+       They belong to Allen Eagle Robotics, which Eaglets is no longer part of.
 
   Kit targets use the December 29 modular BOM, rounded by category for fundraising.
   The order estimate includes a 10% reserve. Outreach follows the original packet.
@@ -333,41 +331,17 @@ const uses = [
         <dl class="space-y-6">
           <div>
             <dt class="font-semibold">Who receives the money?</dt>
-            {/*
-              Section 5.4 and 12.4: do not claim tax deductibility, and do not
-              call Eaglets a nonprofit or tax-exempt organization, without
-              approved legal wording.
-
-              What changed in August 2026: the 2026-2027 sponsorship packet
-              names the receiving entities and the Booster Club's EIN, so this
-              answer can now be specific about where a cheque goes. It still
-              stops short of the packet's blanket "donations are tax-deductible"
-              claim, because deductibility depends on the donor's own
-              circumstances and is not ours to assert.
-            */}
             <dd class="mt-1 leading-relaxed text-ink-muted">
-              Donations never go to a student’s personal account. For the Booster Club,
-              make checks payable to <strong>Allen Eagle Robotics</strong>, a 509(a)(2)
-              organization, EIN 81-5184772. To give directly to the school club,
-              make checks payable to <strong>Allen High School Eagle
-              Robotics</strong>. We’ll confirm the payee before you give.
+              Donations never go to a student’s personal account. Make checks payable to{' '}
+              <strong>{PAYEE.name}</strong>, a {PAYEE.status} organization, EIN {PAYEE.ein}. Email us
+              before you send one and we’ll tell you where to mail it.
             </dd>
           </div>
           <div>
             <dt class="font-semibold">Is a donation tax deductible?</dt>
             <dd class="mt-1 leading-relaxed text-ink-muted">
-              The Booster Club holds the exemption, so gifts made through it are
-              ordinarily deductible. Check with your accountant. We can send the
-              documentation.
-            </dd>
-          </div>
-          <div>
-            <dt class="font-semibold">Where do we mail a check?</dt>
-            <dd class="mt-1 leading-relaxed text-ink-muted">
-              {MAILING_ADDRESS.organization}, {MAILING_ADDRESS.attention},{' '}
-              {MAILING_ADDRESS.street}, {MAILING_ADDRESS.city},{' '}
-              {MAILING_ADDRESS.state} {MAILING_ADDRESS.postalCode}. Let us know
-              when you mail it so we can watch for it.
+              Gifts to {PAYEE.name} are ordinarily deductible. Check with your accountant. We can
+              send the documentation.
             </dd>
           </div>
           <div>

@@ -251,65 +251,23 @@ export const LEGAL_NAV = [
 ] as const;
 
 /**
- * Section 7.3 requires an "approved legal or fiscal statement" and marks it
- * [VERIFY BEFORE PUBLISHING]. Section 5.4 forbids calling Eaglets a nonprofit
- * or claiming tax-exempt status without approved wording, and Section 12.4
- * forbids promising tax deductibility.
- *
- * SOURCE: the organization's own Sponsorship Packet 2026-2027, which states
- * that donations to the Booster Club — "a 509(a)2 organization" — should be
- * made payable to Allen Eagle Robotics, EIN 81-5184772, and that gifts made
- * directly to the school club go to Allen High School Eagle Robotics.
- *
- * The wording below is deliberately narrower than the packet's. The packet
- * calls Eaglets itself "a nonprofit organization" and states flatly that
- * "Donations are tax-deductible", but the only tax-exempt entity it actually
- * identifies is the Booster Club. Eaglets does not appear under its own EIN
- * anywhere in the reviewed records. Naming the entity that genuinely holds the
- * exemption is both more useful to a donor writing a check and the only version
- * that is certainly true.
- *
- * THE GAP IS WIDER THAN THE PACKET, though — noted 8 August 2026. Eaglets
- * describes itself as a nonprofit in its own routine correspondence, not just
- * in the 2022 material:
- *
- *   - The 2025 Camp Code Manual, given to families, opens "Eaglets is a
- *     nonprofit organization, started by Allen Eagle Robotics".
- *   - An October 2025 reply to a prospective parent: "Eaglets is a nonprofit
- *     organization dedicated to spreading STEAM principles".
- *   - A July 2026 sponsor outreach email, sent by an officer, uses the same
- *     sentence.
- *
- * So the site is the only place that avoids the word, and it is currently
- * quieter than every document the organization hands to a parent or a sponsor.
- * That is a defensible position while the entity question is open, but it is a
- * position someone should choose on purpose rather than inherit. Either
- * establish the corporate status and say so, or align the outgoing material
- * with the site. A parent reading both should not get two different answers.
- *
- * See HANDOFF.md for the underlying open question: whether Eaglets has since
- * been incorporated separately.
+ * The parent organization. Confirmed by Jamal on 30 December 2026: Eaglets is under BEST Robotics and
+ * no longer part of Allen Eagle Robotics (FRC Team 5417). Never print that team's name, EIN or mailing
+ * address as ours, or send a donation there.
  */
-export const LEGAL_STATEMENT: string | null =
-  'Eaglets is a student-led program of Allen Eagle Robotics, FRC Team 5417. ' +
-  'Charitable gifts are received by Allen Eagle Robotics, a 509(a)(2) ' +
-  'organization, EIN 81-5184772.';
-
-/** Section 7.3: where a sponsor mails a check. From the 2026-2027 packet. */
-export const MAILING_ADDRESS = {
-  organization: 'Allen ISD STEAM Center',
-  attention: 'ATTN: Allen Eagle Robotics',
-  street: '1680 Ridgeview Drive',
-  city: 'Allen',
-  state: 'TX',
-  postalCode: '75013',
-} as const;
+export const AFFILIATION = 'BEST Robotics' as const;
 
 /**
- * The parent organization, named consistently everywhere it appears.
- * Section 5.5: one name, used the same way each time.
+ * Who receives gifts to Eaglets. Confirmed by Jamal on 30 December 2026. This is the national
+ * organization, not BEST of Texas Robotics, which is a separate nonprofit with its own EIN.
  */
-export const AFFILIATION = 'FRC Team 5417 Eagle Robotics' as const;
+export const PAYEE = { name: 'BEST Robotics Inc.', status: '501(c)(3)', ein: '75-2733350' } as const;
+
+/** Printed in the footer. Don't call Eaglets itself a nonprofit or promise a tax deduction. */
+export const LEGAL_STATEMENT: string | null =
+  `Eaglets is a student-led program of ${AFFILIATION}. Charitable gifts are received by ` +
+  `${PAYEE.name}, a ${PAYEE.status} organization, EIN ${PAYEE.ein}.`;
+
 export const HOME_VENUE = 'Allen ISD STEAM Center' as const;
 
 /**
