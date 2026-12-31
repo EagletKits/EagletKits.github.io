@@ -328,7 +328,7 @@ export const MEDIA = {
   },
 
   /* ---- Software — screenshots of Eaglets Code ------------------------------
-     Captured from the app itself (version 1.2.0, 29 December 2026). Interface
+     Captured from the app itself (30 December 2026, the build after 1.2.1). Interface
      only: no people, no names, no photographs. Retake them when the app's
      look changes so the page never shows a screen students won't see.
      ------------------------------------------------------------------------ */
@@ -337,10 +337,10 @@ export const MEDIA = {
     alt:
       'Eaglets Code in Blocks mode. An "Obstacle Detection" program built from coloured blocks ' +
       'drives forward with green lights until something is closer than 15 cm, then stops and ' +
-      'turns the lights red. On the right, the Simulator shows a practice robot driving up ' +
-      'a grid with a box to its right and its eight LEDs lit green.',
+      'turns the lights red. On the right, the Simulator shows an Eaglets kit with a hatchling ' +
+      'on its birch lid driving up a grid, with a box to its right and its eight LEDs lit green.',
     permission: 'cleared',
-    sourceEvent: 'Screenshot of Eaglets Code 1.2.0, December 2026',
+    sourceEvent: 'Screenshot of Eaglets Code after 1.2.1, 30 December 2026',
     driveFileId: 'none (screenshot of the app)',
     brief: 'Eaglets Code in Blocks mode, with the Simulator running.',
   },
@@ -349,9 +349,10 @@ export const MEDIA = {
     alt:
       'Eaglets Code in Code mode, showing the same program as MicroPython. Below the editor, ' +
       'the Shell has answered 2 + 2 with 4 and printed "Hello from the robot!". The robot ' +
-      'panel on the right says Connected, with Files and Disconnect buttons.',
+      'panel on the right shows the smiling Eaglets hatchling and says Connected, with Files ' +
+      'and Disconnect buttons.',
     permission: 'cleared',
-    sourceEvent: 'Screenshot of Eaglets Code 1.2.0, December 2026',
+    sourceEvent: 'Screenshot of Eaglets Code after 1.2.1, 30 December 2026',
     driveFileId: 'none (screenshot of the app)',
     brief: 'Eaglets Code in Code mode, with the Shell.',
   },

@@ -17,7 +17,7 @@ const { game = '#challenge' } = Astro.props;
     <div class="lab-lane">
       <label for="wall">Slide the wall toward the robot</label>
       <div class="lane">
-        <Image src={top} widths={[240]} sizes="168px" loading="lazy" alt="" />
+        <Image src={top} widths={[240, 480]} sizes="168px" loading="lazy" alt="" />
         <div class="floor">
           <span class="mark" aria-hidden="true">10&nbsp;cm</span>
           <input type="range" id="wall" min="2" max="60" step="1" value="42" />
